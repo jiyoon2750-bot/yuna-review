@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F3" />
+  <meta name="color-scheme" content="light" />
+
+  <title>오늘 같이 해 보니까 어땠어요? | 윤아답게 · AI</title>
+  <meta name="description" content="오늘 AI 특강을 함께한 분들이 편하게 한 줄을 남기는 따뜻한 방명록이에요." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="윤아답게 · AI" />
+  <meta property="og:title" content="오늘 같이 해 보니까 어땠어요?" />
+  <meta property="og:description" content="오늘 함께해 주셔서 감사해요! 다음 강의를 더 알차게 준비할 수 있게, 편하게 솔직한 후기 한 줄만 남겨 주시면 큰 힘이 돼요☺️" />
+
+  <!-- 파비콘: 로즈 하트 (인라인 SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%239C4A60' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+
+  <!-- 폰트: Gowun Batang(제목·감성 문구, Google Fonts) + Pretendard(본문·버튼) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
+
+  <!--
+    ============================================================
+    수업 후기 방명록 (인스타그램 프로필 링크용 · 단일 HTML)
+    ------------------------------------------------------------
+    · 구글 폼 응답 주소
+      https://docs.google.com/forms/d/e/1FAIpQLSerR9V4nbDEmFoMIVFnvgK7jBDwK20YIaRr2iEpIJr39V9RSA/formResponse
+    · 질문 ↔ entry ID 매핑 (2026-12-26 폼 HTML의 FB_PUBLIC_LOAD_DATA_ 에서 확인)
+      ① 오늘 강의 만족도(1~5)             entry.702388115   (필수 · 값 "1"~"5")
+      ② 신기했거나 바로 써먹고 싶은 것    entry.1218348285  (필수 · 장답)
+      ③ 오늘 템포                       entry.1651445160  (필수 · 객관식)
+           "딱 좋았어요" / "조금 빨랐어요 (더 천천히)" / "조금 쉬웠어요" / "더 깊이 배워 보고 싶어요"
+      ④ 아쉬웠던 점·다음에 다뤄 주세요    entry.1180379129  (선택 · 장답)
+      ⑤ 다음에 더 배워 보고 싶은 건      entry.1553033591  (선택 · 장답)   ← v3 추가
+      ⑥ 후기 소개 동의                   entry.1325466769  (필수 · 객관식)
+           "네, 익명으로 소개해도 좋아요" / "네, 닉네임으로 소개해도 좋아요" / "윤아님 개인 참고용으로만 봐 주세요"
+      ⑦ 닉네임 또는 성함                 entry.1403078669  (선택 · 단답)
+    · 화면에 보이는 칩 문구는 따뜻하게 다듬은 라벨이고,
+      실제 전송 값(value)은 구글 폼에 등록된 원래 문자열 그대로예요.
+    · v2 (2026-12-26): ①을 ‘오늘 기분 점수’ → ‘오늘 강의 만족도’로 바꾸고,
+      ⑤ 공개 동의 질문을 ‘남겨 주신 후기를 다음 강의 안내에 소개해도 될까요?’로 정리,
+      완료 카드에 인스타 스토리·피드 공유(@the.yoonadapge) 안내 박스 추가.
+      (action · entry ID · 전송 값은 v1과 동일해요)
+    · v3 (2026-12-26): ⑤ ‘다음에 더 배워 보고 싶은 건?’(선택 · 장답, entry.1553033591) 추가.
+      구글 폼에도 같은 문항(선택)을 ④ 아래·소개 동의 위에 넣었고, 기존 entry ID·전송 값은 그대로예요.
+      (v2 백업: index-v2-backup.html)
+    · v3.1 (2026-12-26): “함께한 분들의 이야기” 빈 상태 카드 → 실제 공개 후기 3건
+      (루나 · 뚜부 · Poporu0201, 원문 그대로 · 하트 5개) 카드로 교체.
+      (v3 백업: index-v3-backup.html · 폼 로직·entry ID 변경 없음)
+    · 완료 화면 미리보기: 주소 뒤에 ?preview=done (전송 없이 완료 카드만 표시)
+    · 실제 후기가 생기면 아래 "함께한 분들의 이야기"의 빈 상태 카드 자리에
+      동의해 주신 분의 글만 옮겨 넣으세요. (지어낸 후기는 넣지 않아요)
+    ============================================================
+  -->
+
+  <style>
+    /* ---------- 토큰 ---------- */
+    :root {
+      --cream: #FBF7F3;
+      --panel: #F6EEEA;
+      --panel-soft: #FAF3EF;
+      --card: #FFFCFA;
+      --rose: #9C4A60;
+      --rose-deep: #853B52;
+      --rose-tint: #F4E1E6;
+      --rose-tint-soft: #FAEEF1;
+      --rose-line: #E9D2D7;
+      --line: #EBDDD7;
+      --ink: #2E2422;
+      --muted: #6E5D59;
+      --faint: #917D78;
+
+      --font-serif: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+      --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+
+      --shadow-card: 0 26px 50px -32px rgba(120, 58, 76, 0.42), 0 2px 10px rgba(46, 36, 34, 0.04);
+      --radius-card: 30px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--ink);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background:
+        radial-gradient(120% 58% at 50% -8%, #F7E6E8 0%, rgba(247, 230, 232, 0) 62%),
+        radial-gradient(90% 46% at 108% 100%, #F3E5DE 0%, rgba(243, 229, 222, 0) 60%),
+        radial-gradient(80% 40% at -10% 82%, #F6EAE6 0%, rgba(246, 234, 230, 0) 60%),
+        var(--cream);
+      background-repeat: no-repeat;
+    }
+
+    ::selection { background: var(--rose-tint); color: var(--ink); }
+
+    a { color: inherit; }
+    button, input, textarea { font: inherit; letter-spacing: inherit; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ---------- 레이아웃 ---------- */
+    .page {
+      width: min(100% - 32px, 600px);
+      margin: 0 auto;
+      padding: clamp(26px, 7vw, 54px) 0 calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* ---------- 히어로 ---------- */
+    .hero {
+      text-align: center;
+      padding: 2px 6px 26px;
+      animation: fadeUp 0.55s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .hero-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: rgba(255, 252, 250, 0.72);
+      border: 1px solid var(--rose-line);
+      box-shadow: 0 10px 20px -14px rgba(156, 74, 96, 0.55);
+    }
+    .hero-mark svg { width: 26px; height: 26px; display: block; }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.86rem, 8.6vw, 2.56rem);
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .hero h1 .hl {
+      background: linear-gradient(to top, rgba(244, 214, 221, 0.72) 0%, rgba(244, 214, 221, 0.72) 34%, rgba(244, 214, 221, 0) 34%);
+      padding: 0 2px;
+    }
+
+    .hero-sub {
+      margin: 0 auto;
+      max-width: 26em;
+      font-size: 0.97rem;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .hero-sub .sub-gap { display: inline-block; width: 0.18em; }
+    .hero-sub br { line-height: 0; }
+
+    .hero-orn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      color: #C995A3;
+    }
+    .hero-orn span {
+      display: block;
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201, 149, 163, 0), rgba(201, 149, 163, 0.65));
+    }
+    .hero-orn span:last-child { transform: scaleX(-1); }
+    .hero-orn svg { width: 12px; height: 12px; display: block; }
+
+    /* ---------- 카드 ---------- */
+    .sheet {
+      position: relative;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: clamp(22px, 6.2vw, 36px);
+      animation: fadeUp 0.6s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    /* ---------- 질문 블록 ---------- */
+    .q {
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .q:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .q-no {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose);
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .q-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .q-label {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.07rem;
+      line-height: 1.56;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .q-sub {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+    .q-badge {
+      display: inline-block;
+      padding: 2px 9px 3px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+    .q-badge.is-required { background: #F8E4E9; color: #8A3C54; }
+    .q-badge.is-optional { background: #F1EAE5; color: var(--muted); }
+
+    .q.has-error .q-label { color: #8E3049; }
+
+    /* ---------- ① 강의 만족도 (하트 5개) ---------- */
+    .score-box {
+      background: linear-gradient(180deg, #FBF2F3 0%, #F9EDEF 100%);
+      border: 1.5px solid #F0DCE1;
+      border-radius: 22px;
+      padding: 13px 8px 11px;
+      text-align: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .q.has-error .score-box {
+      border-color: #D08A9B;
+      box-shadow: 0 0 0 4px rgba(194, 85, 109, 0.08);
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2px, 1.3vw, 8px);
+    }
+    .star {
+      position: relative;
+      display: inline-flex;
+      padding: 2px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .star input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .star svg {
+      display: block;
+      width: clamp(41px, 12.4vw, 50px);
+      height: auto;
+      overflow: visible;
+      transition: transform 0.18s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .star .heart-fill {
+      fill: #F6E6EA;
+      stroke: #D8AEB9;
+      stroke-width: 1.3;
+      transition: fill 0.18s ease, stroke 0.18s ease;
+    }
+    .star.is-on .heart-fill { fill: var(--rose); stroke: var(--rose); }
+    .star.is-on svg { filter: drop-shadow(0 6px 7px rgba(156, 74, 96, 0.24)); }
+    .star.is-hover .heart-fill { fill: #C68093; stroke: #C68093; }
+    .star.is-pop svg { animation: heartPop 0.34s cubic-bezier(.34, 1.56, .64, 1); }
+    .star input:checked + svg .heart-fill { fill: var(--rose); stroke: var(--rose); }
+    .star input:focus-visible + svg {
+      outline: 2px solid var(--rose);
+      outline-offset: 3px;
+      border-radius: 50%;
+    }
+
+    .score-reaction {
+      margin: 9px 4px 1px;
+      min-height: 1.55em;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+      transition: color 0.2s ease;
+    }
+    .score-reaction.is-set { color: var(--rose-deep); font-weight: 500; }
+
+    /* ---------- 입력 (textarea · input) ---------- */
+    .field {
+      display: block;
+      width: 100%;
+      background: #FCF7F4;
+      border: 1.5px solid #EADCD6;
+      border-radius: 18px;
+      padding: 13px 15px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.66;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      resize: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .field::placeholder { color: var(--faint); opacity: 1; }
+    .field:hover { border-color: #DFC8C3; }
+    .field:focus {
+      outline: none;
+      border-color: var(--rose);
+      background: #FFFDFC;
+      box-shadow: 0 0 0 4px rgba(156, 74, 96, 0.11);
+    }
+    .field.is-error {
+      border-color: #C2556D;
+      background: #FFF8F7;
+      box-shadow: 0 0 0 4px rgba(194, 85, 109, 0.09);
+    }
+    textarea.field { min-height: 98px; overflow: hidden; }
+    textarea.field.field--short { min-height: 76px; }
+    input.field { height: 52px; padding: 0 17px; border-radius: 16px; }
+    input.field[type="text"] { text-overflow: ellipsis; }
+
+    /* ---------- 칩 ---------- */
+    .chips { display: flex; flex-direction: column; gap: 9px; }
+    .chips--grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .chip {
+      position: relative;
+      display: block;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .chip input {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: 0; opacity: 0;
+      pointer-events: none;
+    }
+    .chip-face {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 10px;
+      border: 1.5px solid #E7D6D3;
+      border-radius: 999px;
+      background: #FFFDFB;
+      color: #4B3B37;
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      text-align: center;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    @media (hover: hover) {
+      .chip:hover .chip-face { border-color: #D8B7BC; background: #FFF9F7; }
+    }
+    .chip:active .chip-face { transform: scale(0.985); }
+    .chip input:checked + .chip-face {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFF9F6;
+      font-weight: 600;
+      box-shadow: 0 12px 20px -14px rgba(140, 60, 82, 0.85);
+    }
+    .chip input:focus-visible + .chip-face {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+
+    /* ⑤ 소개 동의: 세로 3줄 칩 */
+    .chips--stack .chip-face {
+      justify-content: center;
+      border-radius: 17px;
+      min-height: 50px;
+      padding: 11px 46px;
+      font-size: 0.95rem;
+    }
+    .chip-check {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      width: 21px;
+      height: 21px;
+      margin-top: -10.5px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1.5px solid #D8C2BE;
+      color: transparent;
+      background: transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .chip-check svg { width: 13px; height: 13px; display: block; }
+    .chip input:checked + .chip-face .chip-check {
+      background: #FFF9F6;
+      border-color: #FFF9F6;
+      color: var(--rose);
+    }
+
+    /* ---------- 오류 문구 ---------- */
+    .error-msg {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 8px 2px 0;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: #A63C53;
+    }
+    .error-msg svg { flex: 0 0 auto; width: 14px; height: 14px; }
+    .q.has-error .q-body { animation: nudge 0.34s ease; }
+
+    /* ---------- 전송 버튼 ---------- */
+    .submit-wrap { margin-top: 4px; }
+
+    .btn-submit {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 58px;
+      padding: 15px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #A95870 0%, #9C4A60 56%, #8C3F55 100%);
+      color: #FFF9F6;
+      font-family: var(--font-sans);
+      font-size: 1.04rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 18px 30px -16px rgba(140, 64, 85, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-submit .btn-icon { display: inline-flex; flex: 0 0 auto; }
+    .btn-submit .btn-icon svg { width: 19px; height: 19px; display: block; }
+    .btn-submit .btn-arrow {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      width: 30px;
+      height: 30px;
+      margin-top: -15px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 249, 246, 0.16);
+    }
+    .btn-submit .btn-arrow svg { width: 15px; height: 15px; display: block; }
+    @media (hover: hover) {
+      .btn-submit:hover { filter: brightness(1.05); transform: translateY(-1px); }
+      .btn-submit:hover .btn-arrow { background: rgba(255, 249, 246, 0.26); }
+    }
+    .btn-submit:active { transform: translateY(1px) scale(0.995); }
+    .btn-submit:focus-visible { outline: 3px solid rgba(156, 74, 96, 0.42); outline-offset: 3px; }
+    .btn-submit[disabled] { cursor: default; opacity: 0.82; transform: none; filter: none; }
+    .btn-submit.is-sending .btn-icon svg { animation: beat 0.9s ease-in-out infinite; }
+
+    .form-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 13px 0 0;
+      font-size: 0.79rem;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+      text-align: center;
+    }
+    .form-note svg { flex: 0 0 auto; width: 12px; height: 12px; }
+
+    /* ---------- 완료 카드 ---------- */
+    .sheet--done {
+      text-align: center;
+      padding: clamp(30px, 8vw, 48px) clamp(20px, 5.5vw, 40px) clamp(28px, 7vw, 42px);
+      animation: fadeUp 0.55s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .done-art {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 18px;
+      display: block;
+      animation: floaty 4.6s ease-in-out infinite;
+    }
+    .done-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.52rem, 6.8vw, 1.92rem);
+      line-height: 1.52;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .done-title .done-soft { font-weight: 400; color: var(--ink); }
+    .done-title:focus { outline: none; }
+    .done-sub {
+      margin: 16px auto 0;
+      max-width: 22em;
+      font-size: 0.93rem;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .done-share {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      max-width: 330px;
+      margin: 22px auto 0;
+      padding: 13px 15px 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FBF1F3 0%, #FAF2ED 100%);
+      border: 1px solid var(--rose-line);
+      text-align: left;
+    }
+    .done-share svg {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      color: var(--rose);
+    }
+    .done-share p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.68;
+      letter-spacing: -0.01em;
+      color: #5E4B47;
+    }
+    .done-share strong { color: var(--rose-deep); font-weight: 600; }
+    .done-share + .btn-insta { margin-top: 14px; }
+    .btn-insta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 330px;
+      min-height: 54px;
+      margin-top: 26px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #FFF9F6;
+      font-size: 0.97rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      box-shadow: 0 16px 28px -16px rgba(140, 64, 85, 0.75);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-insta svg { flex: 0 0 auto; width: 17px; height: 17px; display: block; }
+    @media (hover: hover) {
+      .btn-insta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    }
+    .btn-insta:active { transform: translateY(1px) scale(0.995); }
+    .btn-insta:focus-visible { outline: 3px solid rgba(156, 74, 96, 0.42); outline-offset: 3px; }
+    .done-handle {
+      margin: 12px 0 0;
+      font-size: 0.83rem;
+      letter-spacing: 0.01em;
+      color: var(--faint);
+    }
+    .done-handle a { text-decoration: none; color: var(--muted); border-bottom: 1px solid #E2CFCB; padding-bottom: 1px; }
+
+    /* ---------- 함께한 분들의 이야기 ---------- */
+    .stories {
+      margin-top: clamp(38px, 10vw, 58px);
+      animation: fadeUp 0.65s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .stories-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 16px;
+      color: #C08D9B;
+    }
+    .stories-head span {
+      display: block;
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(192, 141, 155, 0), rgba(192, 141, 155, 0.7));
+    }
+    .stories-head span:last-child { transform: scaleX(-1); }
+    .stories-head svg { width: 13px; height: 13px; display: block; }
+    .stories-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.24rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .stories-sub {
+      margin: -6px 0 18px;
+      text-align: center;
+      font-size: 0.84rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+    .story-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .story-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFCFA 0%, #FCF5F1 100%);
+      border: 1px solid rgba(156, 74, 96, 0.12);
+      border-radius: 24px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 18px 34px -30px rgba(120, 58, 76, 0.45);
+    }
+    .story-card::before {
+      content: "\201C";
+      position: absolute;
+      top: 6px;
+      right: 18px;
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--rose-tint);
+      pointer-events: none;
+    }
+    .story-hearts {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 10px;
+      color: var(--rose);
+    }
+    .story-hearts svg { width: 15px; height: 15px; display: block; }
+    .story-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.82;
+      letter-spacing: -0.01em;
+      color: #4D3E3A;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .story-by {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 0;
+    }
+    .story-avatar {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose);
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .story-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+
+    /* ---------- 푸터 ---------- */
+    .foot {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--faint);
+    }
+    .foot-brand {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+    .foot-brand .dot { color: var(--rose); margin: 0 4px; }
+    .foot-link {
+      display: inline-block;
+      padding: 4px 6px;
+      font-size: 0.79rem;
+      letter-spacing: 0.01em;
+      color: var(--faint);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .foot-link:hover { color: var(--rose); border-bottom-color: var(--rose-line); }
+
+    /* ---------- 애니메이션 ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      48% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    @media (max-width: 339px) {
+      .chips--grid { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 720px) {
+      .page { padding-top: 64px; }
+      .hero { padding-bottom: 32px; }
+      .hero-sub { font-size: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ============ 상단 인사 ============ -->
+    <header class="hero">
+      <span class="hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false">
+          <g fill="#F5DEE3" stroke="#9C4A60" stroke-width="1.5">
+            <ellipse cx="20" cy="11.5" rx="4.6" ry="7.2"/>
+            <ellipse cx="20" cy="11.5" rx="4.6" ry="7.2" transform="rotate(72 20 21)"/>
+            <ellipse cx="20" cy="11.5" rx="4.6" ry="7.2" transform="rotate(144 20 21)"/>
+            <ellipse cx="20" cy="11.5" rx="4.6" ry="7.2" transform="rotate(216 20 21)"/>
+            <ellipse cx="20" cy="11.5" rx="4.6" ry="7.2" transform="rotate(288 20 21)"/>
+          </g>
+          <circle cx="20" cy="21" r="4.2" fill="#9C4A60"/>
+        </svg>
+      </span>
+
+      <h1>오늘 같이 해 보니까<br><span class="hl">어땠어요?</span></h1>
+
+      <p class="hero-sub">
+        오늘 함께해 주셔서 감사해요!<br>
+        다음 강의를 더 알차게 준비할 수 있게,<br>
+        편하게 솔직한 후기 한 줄만 남겨 주시면<br>
+        큰 힘이 돼요☺️
+      </p>
+
+      <div class="hero-orn" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ 후기 작성 카드 ============ -->
+      <section class="sheet" id="formCard" aria-label="오늘 수업 후기 남기기">
+        <form id="reviewForm"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSerR9V4nbDEmFoMIVFnvgK7jBDwK20YIaRr2iEpIJr39V9RSA/formResponse"
+              method="POST"
+              target="gfTarget"
+              novalidate
+              autocomplete="off">
+
+          <!-- 구글 폼이 함께 받는 고정 값 -->
+          <input type="hidden" name="fvv" value="1" />
+          <input type="hidden" name="pageHistory" value="0" />
+
+          <!-- ① 오늘 강의 만족도 -->
+          <div class="q" data-q="score" role="radiogroup" aria-labelledby="q1-label">
+            <div class="q-top">
+              <span class="q-no" aria-hidden="true">1</span>
+              <div class="q-title-wrap">
+                <p class="q-label" id="q1-label">오늘 강의 만족도는 어떠셨나요?&nbsp;<span class="q-badge is-required" aria-hidden="true">필수</span></p>
+                <p class="q-sub">다음 강의 준비에 큰 도움이 돼요</p>
+              </div>
+            </div>
+            <div class="q-body">
+              <div class="score-box">
+                <div class="score-row">
+                  <label class="star">
+                    <input type="radio" name="entry.702388115" value="1" aria-label="1점 · 많이 아쉬웠어요" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart-fill" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </label>
+                  <label class="star">
+                    <input type="radio" name="entry.702388115" value="2" aria-label="2점 · 조금 아쉬웠어요" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart-fill" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </label>
+                  <label class="star">
+                    <input type="radio" name="entry.702388115" value="3" aria-label="3점 · 무난했어요" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart-fill" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </label>
+                  <label class="star">
+                    <input type="radio" name="entry.702388115" value="4" aria-label="4점 · 정말 좋았어요" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart-fill" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </label>
+                  <label class="star">
+                    <input type="radio" name="entry.702388115" value="5" aria-label="5점 · 최고였어요" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart-fill" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </label>
+                </div>
+                <p class="score-reaction" id="scoreReaction" aria-live="polite">하트를 눌러 오늘 강의 만족도를 알려 주세요</p>
+              </div>
+              <p class="error-msg" id="err-score" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6" stroke="#FFF8F5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.2" fill="#FFF8F5"/></svg>
+                <span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- ② 제일 신기했거나 바로 써먹고 싶은 것 -->
+          <div class="q" data-q="q2">
+            <div class="q-top">
+              <span class="q-no" aria-hidden="true">2</span>
+              <div class="q-title-wrap">
+                <label class="q-label" for="q2">제일 신기했거나 바로 써먹고 싶은 거 하나만 알려 주세요!&nbsp;<span class="q-badge is-required" aria-hidden="true">필수</span></label>
+              </div>
+            </div>
+            <div class="q-body">
+              <textarea class="field" id="q2" name="entry.1218348285" rows="3" maxlength="500"
+                        placeholder="오늘 ‘어, 이건 진짜 써먹겠는데!’ 싶은 걸 편하게 한 줄로 적어 주세요."
+                        aria-required="true" aria-describedby="err-q2"></textarea>
+              <p class="error-msg" id="err-q2" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6" stroke="#FFF8F5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.2" fill="#FFF8F5"/></svg>
+                <span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- ③ 오늘 템포 -->
+          <div class="q" data-q="q3" role="radiogroup" aria-labelledby="q3-label">
+            <div class="q-top">
+              <span class="q-no" aria-hidden="true">3</span>
+              <div class="q-title-wrap">
+                <p class="q-label" id="q3-label">오늘 템포는 어땠어요?&nbsp;<span class="q-badge is-required" aria-hidden="true">필수</span></p>
+              </div>
+            </div>
+            <div class="q-body">
+              <div class="chips chips--grid">
+                <label class="chip">
+                  <input type="radio" name="entry.1651445160" value="딱 좋았어요" />
+                  <span class="chip-face">딱 좋았어요!</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="entry.1651445160" value="조금 빨랐어요 (더 천천히)" />
+                  <span class="chip-face">쪼끔 빨랐어요</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="entry.1651445160" value="조금 쉬웠어요" />
+                  <span class="chip-face">쪼끔 쉬웠어요</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="entry.1651445160" value="더 깊이 배워 보고 싶어요" />
+                  <span class="chip-face">더 배우고 싶어요!</span>
+                </label>
+              </div>
+              <p class="error-msg" id="err-q3" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6" stroke="#FFF8F5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.2" fill="#FFF8F5"/></svg>
+                <span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- ④ 아쉬웠던 점 · 다음에 같이 해 보고 싶은 것 -->
+          <div class="q" data-q="q4">
+            <div class="q-top">
+              <span class="q-no" aria-hidden="true">4</span>
+              <div class="q-title-wrap">
+                <label class="q-label" for="q4">아쉬웠던 점이나, 다음에 같이 해 보고 싶은 게 있어요?&nbsp;<span class="q-badge is-optional" aria-hidden="true">안 써도 돼요!</span></label>
+              </div>
+            </div>
+            <div class="q-body">
+              <textarea class="field field--short" id="q4" name="entry.1180379129" rows="2" maxlength="500"
+                        placeholder="아쉬웠던 점, 다음에 같이 해 보고 싶은 주제… 편하게 적어 주세요."></textarea>
+            </div>
+          </div>
+
+          <!-- ⑤ 다음에 더 배워 보고 싶은 건 (v3 추가 · 선택) -->
+          <div class="q" data-q="qlearn">
+            <div class="q-top">
+              <span class="q-no" aria-hidden="true">5</span>
+              <div class="q-title-wrap">
+                <label class="q-label" for="qlearn">다음에 더 배워 보고 싶은 건?&nbsp;<span class="q-badge is-optional" aria-hidden="true">안 써도 돼요!</span></label>
+                <p class="q-sub">궁금한 AI 기능이나 주제를 편하게 적어 주세요</p>
+              </div>
+            </div>
+            <div class="q-body">
+              <textarea class="field field--short" id="qlearn" name="entry.1553033591" rows="2" maxlength="500"
+                        placeholder="예: 릴스 대본·편집 자동화, AI 이미지 만들기, 내 업무에 바로 쓰기 등"></textarea>
+            </div>
+          </div>
+
+          <!-- ⑥ 후기 소개 동의 -->
+          <div class="q" data-q="q5" role="radiogroup" aria-labelledby="q5-label">
+            <div class="q-top">
+              <span class="q-no" aria-hidden="true">6</span>
+              <div class="q-title-wrap">
+                <p class="q-label" id="q5-label">남겨 주신 후기를 다음 강의 안내에 소개해도 될까요?&nbsp;<span class="q-badge is-required" aria-hidden="true">필수</span></p>
+              </div>
+            </div>
+            <div class="q-body">
+              <div class="chips chips--stack">
+                <label class="chip">
+                  <input type="radio" name="entry.1325466769" value="네, 익명으로 소개해도 좋아요" />
+                  <span class="chip-face">이름 빼고 소개해도 돼요!
+                    <span class="chip-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.6l4.3 4.3L19 7.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="entry.1325466769" value="네, 닉네임으로 소개해도 좋아요" />
+                  <span class="chip-face">닉네임으로 소개해도 돼요!
+                    <span class="chip-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.6l4.3 4.3L19 7.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="entry.1325466769" value="윤아님 개인 참고용으로만 봐 주세요" />
+                  <span class="chip-face">윤아님만 봐 주세요☺️
+                    <span class="chip-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.6l4.3 4.3L19 7.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </span>
+                </label>
+              </div>
+              <p class="error-msg" id="err-q5" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6" stroke="#FFF8F5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.2" fill="#FFF8F5"/></svg>
+                <span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- ⑦ 닉네임 -->
+          <div class="q" data-q="q6">
+            <div class="q-top">
+              <span class="q-no" aria-hidden="true">7</span>
+              <div class="q-title-wrap">
+                <label class="q-label" for="q6">누군지 궁금해요! 닉네임 살짝 적어 주세요&nbsp;<span class="q-badge is-optional" aria-hidden="true">비밀도 OK</span></label>
+              </div>
+            </div>
+            <div class="q-body">
+              <input class="field" id="q6" name="entry.1403078669" type="text" maxlength="30"
+                     placeholder="비밀도 OK" autocomplete="off" enterkeyhint="done" />
+            </div>
+          </div>
+
+          <!-- 전송 -->
+          <div class="submit-wrap">
+            <button class="btn-submit" id="btnSubmit" type="submit">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </span>
+              <span id="btnSubmitText">따뜻한 한 줄 남기기</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <p class="form-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm-3 8V7a3 3 0 016 0v3H9z"/></svg>
+              남긴 한 줄은 다음 수업 준비에만 소중히 볼게요.
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <!-- 전송 완료 카드 (?preview=done 으로 미리보기) -->
+      <section class="sheet sheet--done" id="doneCard" hidden aria-labelledby="doneTitle">
+        <svg class="done-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <circle cx="60" cy="60" r="56" fill="#F8E8EC"/>
+          <circle cx="60" cy="60" r="55" fill="none" stroke="#E8C6CE" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <path d="M22 34l2.3 5.4 5.4 2.3-5.4 2.3L22 49.4l-2.3-5.4-5.4-2.3 5.4-2.3z" fill="#D795A6" opacity=".9"/>
+          <path d="M99 76l1.9 4.5 4.5 1.9-4.5 1.9-1.9 4.5-1.9-4.5-4.5-1.9 4.5-1.9z" fill="#D795A6" opacity=".75"/>
+          <path d="M60 55c-6.2-9.3-21.6-7.2-21.6 6.2 0 10.3 13.4 17.5 21.6 23.6 8.2-6.1 21.6-13.3 21.6-23.6C81.6 47.8 66.2 45.7 60 55z" fill="#9C4A60" transform="translate(0 -7)"/>
+          <rect x="30" y="56" width="60" height="39" rx="8" fill="#FFFCFA" stroke="#9C4A60" stroke-width="1.9"/>
+          <path d="M32 62.5L60 80l28-17.5" fill="none" stroke="#9C4A60" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <h2 class="done-title" id="doneTitle" tabindex="-1">고마워요!<br><span class="done-soft">남겨 주신 한 줄,<br>소중하게 읽을게요 💌</span></h2>
+        <p class="done-sub">오늘 함께해 주셔서 정말 반가웠어요.<br>다음에 또 재미있는 거 같이 해요!</p>
+
+        <div class="done-share">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.8" r="1.2" fill="currentColor"/></svg>
+          <p>오늘 강의가 만족스러우셨다면, 인스타 스토리나 피드에 <strong>@the.yoonadapge</strong> 태그해서 살짝 공유해 주시면 너무너무 감사해요☺️</p>
+        </div>
+
+        <a class="btn-insta" href="https://www.instagram.com/the.yoonadapge/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.8" r="1.2" fill="currentColor"/></svg>
+          <span>인스타그램으로 돌아가기</span>
+        </a>
+        <p class="done-handle"><a href="https://www.instagram.com/the.yoonadapge/" target="_blank" rel="noopener">@the.yoonadapge</a></p>
+      </section>
+
+      <!-- ============ 함께한 분들의 이야기 ============ -->
+      <section class="stories" id="stories" aria-labelledby="storiesTitle">
+        <div class="stories-head">
+          <span aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <h2 id="storiesTitle">함께한 분들의 이야기</h2>
+          <span aria-hidden="true"></span>
+        </div>
+
+        <p class="stories-sub">함께해 주신 분들이 남겨 주신 진짜 이야기예요 ☺️</p>
+
+        <!-- 실제 공개 후기 3건 (원문 그대로 · 동의해 주신 글만 옮겼어요) -->
+        <ul class="story-list">
+          <li class="story-card">
+            <span class="story-hearts" role="img" aria-label="만족도 5점">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </span>
+            <p class="story-text">어플 하나하나 열 필요없이 다 불러서 작업지시를 할수있다는거 ! 너무 좋아요</p>
+            <p class="story-by">
+              <span class="story-avatar" aria-hidden="true">루</span>
+              <span class="story-name">루나</span>
+            </p>
+          </li>
+          <li class="story-card">
+            <span class="story-hearts" role="img" aria-label="만족도 5점">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </span>
+            <p class="story-text">기존 릴스보고는 어떻게 해도 닷츠가 들어오지 않아서ㅠㅜ 지피티를 뮤즈에 붙여서 사용했었는데, 오늘 쉬운 방법으로 알려주셔서 너무 좋았어요. 특히 @태그로 ai불러서 대화하는 것이 토큰을 더 아낄수 있다고 하더라구요. 여러모로 좋은 시간이었습니다.</p>
+            <p class="story-by">
+              <span class="story-avatar" aria-hidden="true">뚜</span>
+              <span class="story-name">뚜부</span>
+            </p>
+          </li>
+          <li class="story-card">
+            <span class="story-hearts" role="img" aria-label="만족도 5점">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </span>
+            <p class="story-text">AI단톡방을 만들었으니 작업을 시켜 봐야겠어요</p>
+            <p class="story-by">
+              <span class="story-avatar" aria-hidden="true">P</span>
+              <span class="story-name">Poporu0201</span>
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-brand">윤아답게 <span class="dot">·</span> AI</p>
+      <a class="foot-link" href="https://www.instagram.com/the.yoonadapge/" target="_blank" rel="noopener">@the.yoonadapge</a>
+    </footer>
+  </div>
+
+  <!-- 구글 폼 제출을 받는 숨김 iframe (페이지는 이동하지 않아요) -->
+  <iframe name="gfTarget" id="gfTarget" title="후기 전송" tabindex="-1" aria-hidden="true"
+          style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none;left:-9999px;"></iframe>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var form = document.getElementById('reviewForm');
+    var formCard = document.getElementById('formCard');
+    var doneCard = document.getElementById('doneCard');
+    var iframe = document.getElementById('gfTarget');
+    var btn = document.getElementById('btnSubmit');
+    var btnText = document.getElementById('btnSubmitText');
+
+    var isPreviewDone = false;
+    try {
+      isPreviewDone = new URLSearchParams(window.location.search).get('preview') === 'done';
+    } catch (e) { /* 아주 오래된 브라우저는 무시 */ }
+
+    /* ---------- ① 강의 만족도: 하트 채우기 + 반응 한 줄 ---------- */
+    var SCORE_TEXT = {
+      1: '1점 · 많이 아쉬웠어요. 솔직하게 남겨 주셔서 고마워요.',
+      2: '2점 · 조금 아쉬웠어요. 아쉬운 점은 아래에 살짝 적어 주세요.',
+      3: '3점 · 무난했어요. 다음엔 더 알차게 준비해 볼게요!',
+      4: '4점 · 정말 좋았어요! 오늘 함께해 주셔서 고마워요.',
+      5: '5점 · 최고였어요! 저도 기분이 좋아져요 ✨'
+    };
+    var DEFAULT_REACTION = '하트를 눌러 오늘 강의 만족도를 알려 주세요';
+
+    var stars = Array.prototype.slice.call(document.querySelectorAll('.star'));
+    var reaction = document.getElementById('scoreReaction');
+    var scoreInputs = Array.prototype.slice.call(form.querySelectorAll('input[name="entry.702388115"]'));
+
+    function paintScore(count, popIndex) {
+      stars.forEach(function (star, i) {
+        star.classList.toggle('is-on', i < count);
+        star.classList.remove('is-pop');
+      });
+      if (typeof popIndex === 'number' && stars[popIndex]) {
+        // 다시 붙여야 애니메이션이 매번 재생돼요
+        void stars[popIndex].offsetWidth;
+        stars[popIndex].classList.add('is-pop');
+      }
+      if (count > 0) {
+        reaction.textContent = SCORE_TEXT[count];
+        reaction.classList.add('is-set');
+      } else {
+        reaction.textContent = DEFAULT_REACTION;
+        reaction.classList.remove('is-set');
+      }
+    }
+
+    scoreInputs.forEach(function (input, i) {
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        paintScore(Number(input.value), i);
+        clearError('score');
+      });
+    });
+
+    // 마우스가 있는 기기에서만 살짝 미리 채워 보기
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var scoreRow = document.querySelector('.score-row');
+      stars.forEach(function (star, i) {
+        star.addEventListener('mouseenter', function () {
+          stars.forEach(function (s, k) { s.classList.toggle('is-hover', k <= i); });
+        });
+      });
+      if (scoreRow) {
+        scoreRow.addEventListener('mouseleave', function () {
+          stars.forEach(function (s) { s.classList.remove('is-hover'); });
+        });
+      }
+    }
+
+    /* ---------- textarea 자동 높이 ---------- */
+    Array.prototype.forEach.call(form.querySelectorAll('textarea.field'), function (ta) {
+      var grow = function () {
+        ta.style.height = 'auto';
+        ta.style.height = Math.max(ta.scrollHeight + 2, 76) + 'px';
+      };
+      ta.addEventListener('input', function () {
+        grow();
+        clearError(ta.closest('.q').getAttribute('data-q'));
+      });
+      ta.addEventListener('change', grow);
+      // 폼이 보이면 한 번 맞춰 주기
+      setTimeout(grow, 0);
+    });
+
+    /* ---------- 오류 표시 ---------- */
+    function setError(key, message) {
+      var q = form.querySelector('.q[data-q="' + key + '"]');
+      if (!q) return;
+      var err = q.querySelector('.error-msg');
+      q.classList.add('has-error');
+      if (err) {
+        err.querySelector('span').textContent = message;
+        err.hidden = false;
+      }
+    }
+    function clearError(key) {
+      if (!key) return;
+      var q = form.querySelector('.q[data-q="' + key + '"]');
+      if (!q) return;
+      q.classList.remove('has-error');
+      var err = q.querySelector('.error-msg');
+      if (err) err.hidden = true;
+    }
+
+    // 어떤 입력이든 들어오면 그 질문의 오류는 지워요
+    form.addEventListener('change', function (e) {
+      var q = e.target.closest ? e.target.closest('.q') : null;
+      if (q) {
+        clearError(q.getAttribute('data-q'));
+        var textarea = q.querySelector('textarea.field');
+        if (textarea) textarea.classList.remove('is-error');
+      }
+    });
+    form.addEventListener('input', function (e) {
+      var q = e.target.closest ? e.target.closest('.q') : null;
+      if (q) {
+        clearError(q.getAttribute('data-q'));
+        if (e.target.classList && e.target.classList.contains('field')) {
+          e.target.classList.remove('is-error');
+        }
+      }
+    });
+
+    /* ---------- 전송 ---------- */
+    var pending = false;     // 구글 폼 응답을 기다리는 중
+    var finished = false;    // 완료 화면으로 넘어갔는지
+    var safetyTimer = null;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      pending = false;
+      if (safetyTimer) clearTimeout(safetyTimer);
+      showDone(true);
+    }
+
+    function showDone(scrollToTop) {
+      formCard.hidden = true;
+      doneCard.hidden = false;
+      if (scrollToTop) {
+        // 완료 카드(감사 인사·공유 안내·돌아가기 버튼)가 한 화면에 들어오도록 카드 위치로 스크롤
+        var top = doneCard.getBoundingClientRect().top + window.scrollY - 18;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+      var title = document.getElementById('doneTitle');
+      if (title) {
+        try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+      }
+    }
+
+    // 숨김 iframe에 구글 폼 응답 페이지가 로드되면 → 전송이 끝난 것
+    iframe.addEventListener('load', function () {
+      if (pending) finish();
+    });
+
+    form.addEventListener('submit', function (e) {
+      if (isPreviewDone || finished) {
+        e.preventDefault();
+        return;
+      }
+
+      var firstBad = null;
+
+      var scoreChecked = form.querySelector('input[name="entry.702388115"]:checked');
+      if (!scoreChecked) {
+        setError('score', '오늘 강의 만족도를 먼저 하트로 눌러 주세요!');
+        firstBad = firstBad || 'score';
+      }
+
+      var q2 = document.getElementById('q2');
+      if (!q2.value.trim()) {
+        setError('q2', '한 줄만이라도 적어 주시면 정말 고마워요.');
+        q2.classList.add('is-error');
+        firstBad = firstBad || 'q2';
+      }
+
+      var tempoChecked = form.querySelector('input[name="entry.1651445160"]:checked');
+      if (!tempoChecked) {
+        setError('q3', '오늘 템포는 어땠는지 하나만 골라 주세요!');
+        firstBad = firstBad || 'q3';
+      }
+
+      var consentChecked = form.querySelector('input[name="entry.1325466769"]:checked');
+      if (!consentChecked) {
+        setError('q5', '어떻게 소개해 드릴지 하나만 골라 주세요!');
+        firstBad = firstBad || 'q5';
+      }
+
+      if (firstBad) {
+        e.preventDefault();
+        var badQ = form.querySelector('.q[data-q="' + firstBad + '"]');
+        if (badQ) {
+          badQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          var focusable = badQ.querySelector('input:not([type="hidden"]), textarea');
+          if (focusable) {
+            setTimeout(function () {
+              try { focusable.focus({ preventScroll: true }); } catch (err) { focusable.focus(); }
+            }, 280);
+          }
+        }
+        return;
+      }
+
+      // 앞뒤 공백만 정리해서 보내기
+      q2.value = q2.value.trim();
+      var q4 = document.getElementById('q4');
+      var qlearn = document.getElementById('qlearn');
+      var q6 = document.getElementById('q6');
+      q4.value = q4.value.trim();
+      qlearn.value = qlearn.value.trim();
+      q6.value = q6.value.trim();
+
+      // 여기서부터는 폼이 숨김 iframe(gfTarget)으로 구글 폼에 전송돼요
+      pending = true;
+      btn.disabled = true;
+      btn.classList.add('is-sending');
+      form.setAttribute('aria-busy', 'true');
+      btnText.textContent = '남기고 있어요…';
+
+      // 네트워크가 아주 느릴 때를 위한 안전장치
+      safetyTimer = setTimeout(function () {
+        if (pending) finish();
+      }, 9000);
+    });
+
+    /* ---------- 완료 화면 미리보기 (?preview=done) ---------- */
+    if (isPreviewDone) {
+      showDone(false);
+    }
+  })();
+  </script>
+</body>
+</html>
