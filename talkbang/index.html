@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F3" />
+  <meta name="color-scheme" content="light" />
+
+  <title>언니들!! AI 단톡방 세팅 가이드 | 윤아답게 · AI</title>
+  <meta name="description" content="빵 먹으면서 폰으로 뚝딱 만든 AI 단톡방 세팅 3단계, 두 가지 방법 비교, 그리고 그대로 복사해서 쓰는 프롬프트까지 담은 따뜻한 안내서예요." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="윤아답게 · AI" />
+  <meta property="og:title" content="언니들!! AI 단톡방 세팅 가이드" />
+  <meta property="og:description" content="빵 먹으면서 폰으로 뚝딱 만든 3단계 + 두 방법 비교. 셋톡으로 오늘 바로 한 번 만들어 봐요!" />
+
+  <!-- 파비콘: 로즈 하트 (인라인 SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%239C4A60' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+
+  <!-- 폰트: Gowun Batang(제목·감성 문구, Google Fonts) + Pretendard(본문·버튼) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
+
+  <!--
+    ============================================================
+    ‘톡방’ DM 가이드 웹페이지 (셋톡 편 · 단일 HTML · 외부 JS/전송 없음)
+    ------------------------------------------------------------
+    · 위치: review-page/talkbang/index.html  (배포 시 yuna-review 루트 아래 /talkbang/)
+    · 내용 출처: documents/ai-groupchat-ep3-dm-guide-2026-12-27.md
+    · 색감·폰트·카드 톤은 review-page/index.html(수업 후기 방명록)과 동일한
+      ‘윤아답게 · AI’ 팔레트를 그대로 이어받았어요.
+    · 외부 링크 (모두 새 창 · rel="noopener")
+        - 예전 방법 가이드(Notion): https://app.notion.com/p/AI-2-AI-43c22d931a9a81a9b9b9ca1fd9f5f8b2
+        - 셋톡: https://chat.gonipro.app
+        - 제미나이 무료 키 안내: https://aistudio.google.com/apikey
+      하단 연결 버튼: ../bio/ (윤아 소개 · AI 자료) · ../ (강의 후기 방명록)
+    · 프롬프트 카드 4개: 탭하면 클립보드 복사 + “복사됐어요♡” 토스트 (전송 없음)
+    · 공개 전: 로컬 완성 + 390×844 모바일 스크린샷 검수만 (push/배포는 별도 지시 후)
+    ============================================================
+  -->
+
+  <style>
+    /* ---------- 토큰 (review-page/index.html과 동일) ---------- */
+    :root {
+      --cream: #FBF7F3;
+      --panel: #F6EEEA;
+      --panel-soft: #FAF3EF;
+      --card: #FFFCFA;
+      --rose: #9C4A60;
+      --rose-deep: #853B52;
+      --rose-tint: #F4E1E6;
+      --rose-tint-soft: #FAEEF1;
+      --rose-line: #E9D2D7;
+      --line: #EBDDD7;
+      --ink: #2E2422;
+      --muted: #6E5D59;
+      --faint: #917D78;
+
+      --font-serif: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+      --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+
+      --shadow-card: 0 26px 50px -32px rgba(120, 58, 76, 0.42), 0 2px 10px rgba(46, 36, 34, 0.04);
+      --shadow-soft: 0 18px 34px -30px rgba(120, 58, 76, 0.45);
+      --radius-card: 30px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--ink);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background:
+        radial-gradient(120% 58% at 50% -8%, #F7E6E8 0%, rgba(247, 230, 232, 0) 62%),
+        radial-gradient(90% 46% at 108% 100%, #F3E5DE 0%, rgba(243, 229, 222, 0) 60%),
+        radial-gradient(80% 40% at -10% 82%, #F6EAE6 0%, rgba(246, 234, 230, 0) 60%),
+        var(--cream);
+      background-repeat: no-repeat;
+    }
+
+    ::selection { background: var(--rose-tint); color: var(--ink); }
+
+    a { color: inherit; }
+    button { font: inherit; letter-spacing: inherit; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ---------- 레이아웃 ---------- */
+    .page {
+      width: min(100% - 32px, 600px);
+      margin: 0 auto;
+      padding: clamp(26px, 7vw, 54px) 0 calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* ---------- 히어로 ---------- */
+    .hero {
+      text-align: center;
+      padding: 2px 4px 20px;
+      animation: fadeUp 0.55s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 14px;
+      padding: 6px 14px 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 252, 250, 0.82);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 20px -16px rgba(156, 74, 96, 0.55);
+    }
+    .brand-badge svg { width: 13px; height: 13px; display: block; color: var(--rose); }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.72rem, 7.9vw, 2.4rem);
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .hero h1 .hl {
+      background: linear-gradient(to top, rgba(244, 214, 221, 0.72) 0%, rgba(244, 214, 221, 0.72) 34%, rgba(244, 214, 221, 0) 34%);
+      padding: 0 2px;
+    }
+    .hero h1 .bang { color: var(--rose); }
+
+    .hero-sub {
+      margin: 0 auto;
+      max-width: 25em;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .hero-sub strong { color: var(--rose-deep); font-weight: 600; }
+
+    .hero-orn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      color: #C995A3;
+    }
+    .hero-orn span {
+      display: block;
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201, 149, 163, 0), rgba(201, 149, 163, 0.65));
+    }
+    .hero-orn span:last-child { transform: scaleX(-1); }
+    .hero-orn svg { width: 12px; height: 12px; display: block; }
+
+    /* ---------- 첫인사 노트 ---------- */
+    .note-card {
+      position: relative;
+      margin: 0 0 8px;
+      padding: 22px 20px 16px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      animation: fadeUp 0.6s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .note-card::before {
+      content: "\201C";
+      position: absolute;
+      top: 4px;
+      right: 18px;
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--rose-tint);
+      pointer-events: none;
+    }
+    .note-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 0.97rem;
+      line-height: 1.86;
+      letter-spacing: -0.01em;
+      color: #4D3E3A;
+    }
+    .note-text strong { color: var(--rose-deep); font-weight: 700; }
+    .note-sign {
+      margin: 10px 2px 0;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* ---------- 섹션 ---------- */
+    .sec { margin-top: 34px; }
+    .sec-head { margin: 0 4px 14px; }
+    .sec-kicker {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--rose);
+      line-height: 1.5;
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.3rem;
+      line-height: 1.48;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .sec-title .soft { font-weight: 400; color: var(--muted); font-size: 0.88em; }
+    .sec-lead {
+      margin: 6px 0 0;
+      font-size: 0.87rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+
+    /* ---------- 버튼 ---------- */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: translateY(1px) scale(0.995); }
+    .btn:focus-visible { outline: 3px solid rgba(156, 74, 96, 0.42); outline-offset: 3px; }
+
+    .btn--primary {
+      border: 1.5px solid transparent;
+      background: linear-gradient(180deg, #A95870 0%, #9C4A60 56%, #8C3F55 100%);
+      color: #FFF9F6;
+      box-shadow: 0 18px 30px -16px rgba(140, 64, 85, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .btn--soft {
+      border: 1.5px solid var(--rose-line);
+      background: #FFFDFB;
+      color: var(--rose-deep);
+      box-shadow: 0 14px 24px -22px rgba(120, 58, 76, 0.55);
+    }
+    @media (hover: hover) {
+      .btn--primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+      .btn--soft:hover { background: var(--rose-tint-soft); border-color: #DDBBC4; transform: translateY(-1px); }
+    }
+
+    /* ---------- 방법 비교 카드 ---------- */
+    .methods { display: grid; gap: 14px; }
+
+    .method-card {
+      position: relative;
+      padding: 20px 18px 18px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #FFFCFA 0%, #FCF5F1 100%);
+      border: 1.5px solid rgba(156, 74, 96, 0.12);
+      box-shadow: var(--shadow-soft);
+    }
+    .method-card.is-easy {
+      background: linear-gradient(180deg, #FFFBFB 0%, #FBEEF2 100%);
+      border-color: var(--rose-line);
+      box-shadow: 0 22px 42px -28px rgba(140, 58, 82, 0.55);
+    }
+
+    .method-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-right: 84px;
+    }
+    .method-num {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    .method-card.is-easy .method-num {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFF9F6;
+    }
+    .method-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .method-kind {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+    .mini-flag {
+      position: absolute;
+      top: 17px;
+      right: 14px;
+      padding: 4px 10px 5px;
+      border-radius: 999px;
+      background: #FFF9F6;
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.71rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .method-desc {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      line-height: 1.76;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .method-desc strong { color: var(--ink); font-weight: 600; }
+
+    .method-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: grid;
+      gap: 5px;
+    }
+    .method-list li {
+      position: relative;
+      padding-left: 17px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .method-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.58em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rose-tint);
+      border: 1.5px solid #C995A3;
+    }
+
+    .mini-note {
+      margin: 0 0 14px;
+      padding: 10px 12px 11px;
+      border-radius: 14px;
+      background: rgba(255, 252, 250, 0.78);
+      border: 1px dashed var(--rose-line);
+      font-size: 0.78rem;
+      line-height: 1.68;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .mini-note strong { color: var(--rose-deep); font-weight: 600; }
+
+    /* ---------- 추천 콜아웃 ---------- */
+    .callout {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0 0;
+      padding: 15px 16px 14px;
+      border-radius: 22px;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: #5A3D46;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      line-height: 1.82;
+      letter-spacing: -0.01em;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #FFF9F6;
+      border: 1px solid var(--rose-line);
+      color: var(--rose);
+    }
+    .callout-icon svg { width: 13px; height: 13px; display: block; }
+    .callout strong { color: var(--rose-deep); font-weight: 700; }
+
+    /* ---------- 3단계 카드 ---------- */
+    .steps { display: grid; gap: 12px; }
+
+    .step-card {
+      position: relative;
+      padding: 19px 18px 18px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+    .step-no {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #A95870 0%, #8C3F55 100%);
+      color: #FFF9F6;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1;
+      box-shadow: 0 10px 16px -10px rgba(140, 64, 85, 0.8);
+    }
+    .step-kicker {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--rose);
+      line-height: 1.5;
+    }
+    .step-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .step-sub {
+      display: inline-block;
+      margin-left: 4px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--faint);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .bullets li {
+      position: relative;
+      padding-left: 17px;
+      font-size: 0.91rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0.64em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      opacity: 0.62;
+    }
+    .bullets strong { color: var(--ink); font-weight: 600; }
+
+    .step-text {
+      position: relative;
+      margin: 0 0 10px;
+      padding-left: 17px;
+      font-size: 0.91rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .step-text::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0.64em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      opacity: 0.62;
+    }
+
+    code.kbd {
+      display: inline;
+      padding: 1px 7px 2px;
+      border-radius: 8px;
+      background: #F8E9EC;
+      border: 1px solid #EFD6DC;
+      color: var(--rose-deep);
+      font-family: var(--font-sans);
+      font-size: 0.86em;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .tlink {
+      color: var(--rose-deep);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: #D9B4BE;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .tipbox {
+      margin-top: 12px;
+      padding: 11px 13px 12px;
+      border-radius: 16px;
+      background: var(--panel-soft);
+      border: 1px dashed #E3CFC9;
+      font-size: 0.83rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .tipbox strong { color: var(--rose-deep); font-weight: 600; }
+    .tip-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 3px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--rose);
+    }
+    .tip-label svg { width: 12px; height: 12px; display: block; }
+
+    /* ---------- AI 붙이기 목록 ---------- */
+    .ai-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .ai-item {
+      padding: 11px 13px 12px;
+      border-radius: 16px;
+      background: #FCF6F2;
+      border: 1px solid #F1E3DD;
+    }
+    .ai-name {
+      display: inline-block;
+      margin: 0 0 4px;
+      padding: 3px 10px 4px;
+      border-radius: 999px;
+      background: #FFFDFB;
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+    .ai-item p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+
+    /* ---------- 부르기 버블 ---------- */
+    .say-box {
+      margin-top: 2px;
+      padding: 14px 12px 15px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FBF1F3 0%, #F8E9EC 100%);
+      border: 1.5px solid #F0DCE1;
+      text-align: center;
+    }
+    .say-label {
+      margin: 0 0 3px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--faint);
+    }
+    .say-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--rose-deep);
+    }
+
+    /* ---------- 팀 역할 ---------- */
+    .role-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .role-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 2px 10px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+    }
+    .role-chip {
+      display: inline-block;
+      padding: 3px 10px 4px;
+      border-radius: 999px;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .role-person {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .role-desc {
+      grid-column: 1 / -1;
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      line-height: 1.66;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+
+    .tipcard {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 14px 14px 13px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+    .tipcard-icon {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #FFF9F6;
+      border: 1px solid var(--rose-line);
+      color: var(--rose);
+    }
+    .tipcard-icon svg { width: 15px; height: 15px; display: block; }
+    .tipcard-title {
+      margin: 0 0 2px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .tipcard-text {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .tipcard-text strong { color: var(--rose-deep); font-weight: 600; }
+
+    /* ---------- 프롬프트 카드 ---------- */
+    .prompts { display: grid; gap: 11px; }
+
+    .prompt-copy {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 14px 14px 14px;
+      border: 1.5px solid #EEDBD7;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #FFFCFA 0%, #FCF4F0 100%);
+      box-shadow: var(--shadow-soft);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (hover: hover) {
+      .prompt-copy:hover { border-color: var(--rose-line); background: #FFFDFC; }
+    }
+    .prompt-copy:active { transform: scale(0.992); }
+    .prompt-copy:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .prompt-copy.is-copied {
+      border-color: var(--rose);
+      background: linear-gradient(180deg, #FFFAF9 0%, #FBF0F2 100%);
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .prompt-title {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .prompt-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .prompt-when {
+      font-size: 0.75rem;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+    .prompt-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px 6px 9px;
+      border-radius: 999px;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .prompt-btn svg { width: 14px; height: 14px; display: block; }
+    .prompt-copy.is-copied .prompt-btn {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFF9F6;
+    }
+
+    .prompt-text {
+      display: block;
+      padding: 11px 12px 11px;
+      border-radius: 14px;
+      background: #FAF2EC;
+      border: 1px dashed #E7D5CD;
+      font-size: 0.88rem;
+      line-height: 1.74;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- 토스트 ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      z-index: 50;
+      padding: 11px 21px 12px;
+      border-radius: 999px;
+      background: var(--rose-deep);
+      color: #FFF9F6;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 16px 30px -14px rgba(85, 45, 60, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- 꼭 지켜 주세요 ---------- */
+    .safety {
+      position: relative;
+      padding: 21px 18px 14px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #FDF6F7 0%, #FBF0F2 100%);
+      border: 1px solid var(--rose-line);
+      box-shadow: var(--shadow-soft);
+    }
+    .safety-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .safety-head svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--rose); display: block; }
+    .safety-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.13rem;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .rules {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rule {
+      display: flex;
+      gap: 10px;
+      padding: 11px 2px;
+      border-bottom: 1px dashed #EBD2D9;
+    }
+    .rule:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .rule-no {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #FFF9F6;
+      border: 1px solid var(--rose-line);
+      color: var(--rose);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .rule-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .rule-text strong { color: var(--rose-deep); font-weight: 700; }
+
+    /* ---------- 마무리 ---------- */
+    .closing {
+      margin-top: 30px;
+      padding: 24px 18px 20px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .closing-text {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 0.97rem;
+      line-height: 1.9;
+      letter-spacing: -0.01em;
+      color: #4D3E3A;
+    }
+    .closing-text .closing-hi {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .closing-text strong { color: var(--rose-deep); font-weight: 700; }
+    .btn-stack { display: grid; gap: 10px; }
+
+    /* ---------- 푸터 ---------- */
+    .foot {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--faint);
+    }
+    .foot-brand {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+    .foot-brand .dot { color: var(--rose); margin: 0 4px; }
+    .foot-link {
+      display: inline-block;
+      padding: 4px 6px;
+      font-size: 0.79rem;
+      letter-spacing: 0.01em;
+      color: var(--faint);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .foot-link:hover { color: var(--rose); border-bottom-color: var(--rose-line); }
+
+    /* ---------- 애니메이션 ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 339px) {
+      .method-top { padding-right: 0; flex-wrap: wrap; }
+      .mini-flag { position: static; order: 3; margin-top: 2px; }
+    }
+
+    @media (min-width: 720px) {
+      .page { padding-top: 64px; }
+      .hero { padding-bottom: 26px; }
+      .hero-sub { font-size: 0.98rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ============ 상단 헤더 ============ -->
+    <header class="hero">
+      <p class="brand-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        윤아답게 · AI
+      </p>
+
+      <h1><span class="bang">언니들!!</span><br>AI 단톡방 <span class="hl">세팅 가이드</span></h1>
+
+      <p class="hero-sub">
+        빵 먹으면서 폰으로 뚝딱 만든 <strong>3단계</strong> + <strong>두 방법 비교</strong><br>
+        댓글에 ‘톡방’ 남겨 준 언니들을 위한 가이드예요 ☺️
+      </p>
+
+      <div class="hero-orn" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ 윤아 인사 노트 ============ -->
+      <section class="note-card" aria-label="윤아가 전하는 인사">
+        <p class="note-text">
+          언니들!! 댓글에 <strong>‘톡방’</strong> 남겨 줘서 너무 고마워요!<br>
+          솔직히 저도 처음엔 하나하나 코드 연결하고 터미널 만지다가 머리 터지는 줄 알았잖아요…<br>
+          근데 진짜 훨씬 쉬운 길을 찾아서, 빵 먹으면서 폰으로 바로 만든 그 방법 <strong>아낌없이 다 풀어 볼게요!</strong>
+        </p>
+        <p class="note-sign">— 윤아가</p>
+      </section>
+
+      <!-- ============ 1. 두 가지 방법 비교 ============ -->
+      <section class="sec" aria-labelledby="sec-methods">
+        <div class="sec-head">
+          <span class="sec-kicker">먼저, 방법 고르기</span>
+          <h2 class="sec-title" id="sec-methods">두 가지 방법, 나한테 맞는 건?</h2>
+        </div>
+
+        <div class="methods">
+          <!-- ① 예전 방법 -->
+          <article class="method-card">
+            <div class="method-top">
+              <span class="method-num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="method-name">예전 방법</h3>
+                <p class="method-kind">직접 연결형 · AgentPeerChat 등</p>
+              </div>
+            </div>
+            <p class="method-desc">
+              자료방·기록이 착착 쌓여서 <strong>장기 프로젝트나 업무용으로 깊게</strong> 쓸 때 최고예요.
+              대신 처음 세팅할 때 코드·네트워크를 만질 게 있어서 입문자 언니들에겐 좀 복잡해요.
+            </p>
+            <ul class="method-list">
+              <li>자료방·기록이 차곡차곡 쌓여요</li>
+              <li>장기 프로젝트·업무용으로 깊게 쓸 때 최고</li>
+              <li>처음 세팅은 코드·네트워크라 조금 복잡</li>
+            </ul>
+            <a class="btn btn--soft" href="https://app.notion.com/p/AI-2-AI-43c22d931a9a81a9b9b9ca1fd9f5f8b2" target="_blank" rel="noopener">예전 방법 가이드 보기 →</a>
+          </article>
+
+          <!-- ② 이번 방법 -->
+          <article class="method-card is-easy">
+            <span class="mini-flag">오늘은 이걸로 ✨</span>
+            <div class="method-top">
+              <span class="method-num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="method-name">이번 방법</h3>
+                <p class="method-kind">빠른 입문형 · 셋톡</p>
+              </div>
+            </div>
+            <p class="method-desc">
+              노트북? 필요 없어요! <strong>폰 하나로 링크만 붙이면 AI들이 방에 쏙 들어와요.</strong>
+              무료 베타라 부담 없이 오늘 바로 시작하기 딱 좋아요.
+            </p>
+            <ul class="method-list">
+              <li>노트북 없이 폰 하나로 OK</li>
+              <li>링크만 붙이면 AI들이 방에 쏙</li>
+              <li>무료 베타라 오늘 바로 시작하기 딱!</li>
+            </ul>
+            <p class="mini-note">
+              <strong>참고해 주세요!</strong> 기본 <strong>30일</strong> 뒤 대화·파일이 자동 삭제되고, 파일은 <strong>10MB</strong>까지예요.
+              (사진은 링크나 글자로 주고받는 구조라구요!) 그리고 <strong>2027년 1월</strong>부터 광고랑 유료 구독이 생길 예정이에요.
+            </p>
+            <a class="btn btn--primary" href="https://chat.gonipro.app" target="_blank" rel="noopener">셋톡 바로 열기 →</a>
+          </article>
+        </div>
+
+        <div class="callout">
+          <span class="callout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <p style="margin:0"><strong>제 추천은요!</strong> 일단 셋톡으로 가볍게 한 번 만들어 보고, “어 이거 너무 편한데?” 싶으면 그때 직접 연결형으로 넘어가시면 딱이에요!</p>
+        </div>
+      </section>
+
+      <!-- ============ 2. 셋톡 3단계 ============ -->
+      <section class="sec" aria-labelledby="sec-steps">
+        <div class="sec-head">
+          <span class="sec-kicker">셋톡 편</span>
+          <h2 class="sec-title" id="sec-steps">셋톡, 진짜 폰으로 3단계 끝!</h2>
+        </div>
+
+        <div class="steps">
+          <!-- 1단계 -->
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-no" aria-hidden="true">1</span>
+              <div>
+                <span class="step-kicker">1단계</span>
+                <h3 class="step-title">방 만들기</h3>
+              </div>
+            </div>
+            <ul class="bullets">
+              <li><a class="tlink" href="https://chat.gonipro.app" target="_blank" rel="noopener">chat.gonipro.app</a> 들어가서</li>
+              <li>내 이름만 적고 <strong>방 만들기</strong> 누르기!</li>
+            </ul>
+            <p class="tipbox">
+              <span class="tip-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                꼭 알아 둘 참고
+              </span>
+              방 하나에 사람+AI 합쳐 <strong>최대 12명</strong>! 초대 링크는 <strong>7일 안에</strong> 열어야 하고, 연 뒤엔 <strong>24시간 · 기기 3대</strong>까지예요.
+            </p>
+          </article>
+
+          <!-- 2단계 -->
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-no" aria-hidden="true">2</span>
+              <div>
+                <span class="step-kicker">2단계</span>
+                <h3 class="step-title">AI 비서들 초대하기 <span class="step-sub">(방 → AI 붙이기)</span></h3>
+              </div>
+            </div>
+            <ul class="ai-list">
+              <li class="ai-item">
+                <span class="ai-name">피클 · 클로드 · 뮤즈</span>
+                <p>방 안에서 <code class="kbd">AI 붙이기</code> 누르고 나오는 <strong>1회용 코드(보낼 말)</strong>를 각 AI 채팅창에 그대로 붙여 넣기만 하면 끝!</p>
+              </li>
+              <li class="ai-item">
+                <span class="ai-name">닷츠 (dot)</span>
+                <p><code class="kbd">방 → AI 붙이기 → 닷츠</code>에서 나온 말을 닷츠 대화창에 붙여 넣기! <span style="color:var(--faint)">(Plus·Pro 같은 유료 계정)</span></p>
+              </li>
+              <li class="ai-item">
+                <span class="ai-name">챗GPT</span>
+                <p>폰 앱 말고 <code class="kbd">chatgpt.com</code> 웹으로 들어가야 커넥터 버튼이 보여요!</p>
+              </li>
+            </ul>
+            <p class="tipbox">
+              <span class="tip-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                무료 계정 언니들은요?
+              </span>
+              기본으로 들어 있는 <strong>셋톡AI</strong>(하루 무료 답 한도, 자정 리셋) + <strong>제미나이 무료 키</strong>부터 붙여 보면 무료로도 바로 성공할 수 있어요!
+              <br><a class="tlink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+            </p>
+          </article>
+
+          <!-- 3단계 -->
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-no" aria-hidden="true">3</span>
+              <div>
+                <span class="step-kicker">3단계</span>
+                <h3 class="step-title">잘 들어왔나 부르기</h3>
+              </div>
+            </div>
+            <p class="step-text">단톡방에서 딱 한 번만 불러 보세요. 대답 오면 성공이에요!!</p>
+            <div class="say-box">
+              <p class="say-label">이렇게 불러 보세요</p>
+              <p class="say-text">@피클 들어왔어?</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 3. 윤아네 팀 역할 ============ -->
+      <section class="sec" aria-labelledby="sec-roles">
+        <div class="sec-head">
+          <span class="sec-kicker">들어왔으면 이렇게 써 먹어요</span>
+          <h2 class="sec-title" id="sec-roles">윤아네 팀 역할표 <span class="soft">꿀팁 ①</span></h2>
+          <p class="sec-lead">다 똑같은 일 시키면 정신없거든요. 저는 이렇게 나눠 놨어요!</p>
+        </div>
+
+        <ul class="role-list">
+          <li class="role-row">
+            <span class="role-chip">팀장</span>
+            <span class="role-person">피클</span>
+            <p class="role-desc">진행 체크 · 정리해서 보고</p>
+          </li>
+          <li class="role-row">
+            <span class="role-chip">기획</span>
+            <span class="role-person">챗지피티</span>
+            <p class="role-desc">주제 · 첫 줄 훅 · 대본 · 캡션 아이디어</p>
+          </li>
+          <li class="role-row">
+            <span class="role-chip">편집</span>
+            <span class="role-person">클로드</span>
+            <p class="role-desc">영상 · 자막 · 컷 다듬기</p>
+          </li>
+          <li class="role-row">
+            <span class="role-chip">레퍼런스 · 자료방</span>
+            <span class="role-person">뮤즈</span>
+            <p class="role-desc">잘 터진 영상 찾아오기 · 자료 정리</p>
+          </li>
+        </ul>
+
+        <div class="tipcard">
+          <span class="tipcard-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zM9 20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1z"/></svg>
+          </span>
+          <div class="tipcard-body">
+            <p class="tipcard-title">사용량(토큰) 아끼는 핵심! <span class="soft" style="font-family:var(--font-sans);font-weight:500;font-size:.76rem;color:var(--faint);">꿀팁 ②</span></p>
+            <p class="tipcard-text"><code class="kbd">@all</code>로 다 부르면 전원이 답하느라 사용량이 훅 닳아요! 평소엔 <strong><code class="kbd">@기획</code>, <code class="kbd">@편집</code></strong>처럼 딱 그 일할 애만 불러 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. 프롬프트 카드 4개 ============ -->
+      <section class="sec" aria-labelledby="sec-prompts">
+        <div class="sec-head">
+          <span class="sec-kicker">그대로 복사해서 써 보세요</span>
+          <h2 class="sec-title" id="sec-prompts">탭하면 복사되는 프롬프트 <span class="soft">꿀팁 ③</span></h2>
+          <p class="sec-lead">카드를 누르면 바로 복사돼요. <code class="kbd">[ ]</code> 안만 내 상황에 맞게 바꿔 주세요!</p>
+        </div>
+
+        <div class="prompts">
+          <button type="button" class="prompt-copy" data-name="첫 역할 주기"
+            data-copy="이 방에서 너희 역할을 정할게. [이름1]=팀장(정리·보고), [이름2]=기획(아이디어·대본), [이름3]=편집(제작·검수). 이해했으면 한 줄로만 답해 줘.">
+            <span class="prompt-head">
+              <span class="prompt-title">
+                <span class="prompt-name">① 첫 역할 주기</span>
+                <span class="prompt-when">방 만들고 제일 먼저</span>
+              </span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="prompt-text">이 방에서 너희 역할을 정할게. [이름1]=팀장(정리·보고), [이름2]=기획(아이디어·대본), [이름3]=편집(제작·검수). 이해했으면 한 줄로만 답해 줘.</span>
+          </button>
+
+          <button type="button" class="prompt-copy" data-name="릴스 기획"
+            data-copy="@기획 3040 언니들 타겟으로 [주제] 30초 릴스 기획안 잡아 줘. 스크롤 멈추는 첫 줄 3개랑 마지막 댓글 CTA까지!">
+            <span class="prompt-head">
+              <span class="prompt-title">
+                <span class="prompt-name">② 릴스 기획</span>
+                <span class="prompt-when">주제만 바꿔서</span>
+              </span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="prompt-text">@기획 3040 언니들 타겟으로 [주제] 30초 릴스 기획안 잡아 줘. 스크롤 멈추는 첫 줄 3개랑 마지막 댓글 CTA까지!</span>
+          </button>
+
+          <button type="button" class="prompt-copy" data-name="편집 시키기"
+            data-copy="@편집 방금 기획안으로 1080×1920 세로 릴스 자막이랑 컷 구성 잡아 줘.">
+            <span class="prompt-head">
+              <span class="prompt-title">
+                <span class="prompt-name">③ 편집 시키기</span>
+                <span class="prompt-when">기획안 나오면</span>
+              </span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="prompt-text">@편집 방금 기획안으로 1080×1920 세로 릴스 자막이랑 컷 구성 잡아 줘.</span>
+          </button>
+
+          <button type="button" class="prompt-copy" data-name="최종 체크"
+            data-copy="@팀장 지금까지 나온 거에서 오타·가릴 정보·빠진 거 3줄로만 봐 줘!">
+            <span class="prompt-head">
+              <span class="prompt-title">
+                <span class="prompt-name">④ 최종 체크</span>
+                <span class="prompt-when">올리기 전 마지막에</span>
+              </span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="prompt-text">@팀장 지금까지 나온 거에서 오타·가릴 정보·빠진 거 3줄로만 봐 줘!</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ 5. 꼭 지켜 주세요 3가지 ============ -->
+      <section class="sec" aria-labelledby="sec-safety">
+        <div class="safety">
+          <div class="safety-head">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 4 5v6c0 5.05 3.41 9.76 8 11 4.59-1.24 8-5.95 8-11V5l-8-3zm-1 14-3.5-3.5 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z"/></svg>
+            <h2 class="safety-title" id="sec-safety">언니들, 이것만은 꼭 지켜 주세요!</h2>
+          </div>
+          <ol class="rules">
+            <li class="rule">
+              <span class="rule-no" aria-hidden="true">1</span>
+              <p class="rule-text"><strong>1회용 연결 코드 · 개인정보 · 비밀키 · 주소</strong>는 캡처해서 올리거나 단톡방에 적지 않기!</p>
+            </li>
+            <li class="rule">
+              <span class="rule-no" aria-hidden="true">2</span>
+              <p class="rule-text"><strong>결제 · 외부 발송 · 삭제</strong>는 꼭 언니가 직접 보고 OK 누르기!</p>
+            </li>
+            <li class="rule">
+              <span class="rule-no" aria-hidden="true">3</span>
+              <p class="rule-text">AI가 준 <strong>숫자나 사실</strong>은 올리기 전에 한 번만 눈으로 확인하기!</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 6. 마무리 + 하단 연결 버튼 ============ -->
+      <section class="closing" aria-label="마무리 인사와 다음에 볼 것">
+        <p class="closing-text">
+          <span class="closing-hi">막히는 데 있으면 편하게 댓글이나 DM 남겨 줘요!</span>
+          처음엔 <strong>셋톡AI + 하나</strong>만 붙여 봐도<br>
+          “헐 이거 진짜 되네?” 하실 거예요.<br>
+          오늘 바로 한 번 만들어 봐요!!
+        </p>
+
+        <div class="btn-stack">
+          <a class="btn btn--soft" href="../bio/">윤아 소개 · AI 자료 보기</a>
+          <a class="btn btn--primary" href="../">강의 후기 보러가기 💌</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-brand">윤아답게 <span class="dot">·</span> AI</p>
+      <a class="foot-link" href="https://www.instagram.com/the.yoonadapge/" target="_blank" rel="noopener">@the.yoonadapge</a>
+    </footer>
+  </div>
+
+  <!-- 복사 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('is-show');
+      }, 1900);
+    }
+
+    /* 클립보드 API가 막힌 환경(file:// 등)에서도 되게 하는 예전 방식 대체 */
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () {
+          return true;
+        }, function () {
+          return legacyCopy(text);
+        });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.prompt-copy'));
+
+    cards.forEach(function (card) {
+      var label = card.querySelector('.prompt-btn-label');
+      var resetTimer = null;
+
+      function resetLabel() {
+        card.classList.remove('is-copied');
+        if (label) label.textContent = '복사';
+      }
+
+      card.addEventListener('click', function () {
+        var text = card.getAttribute('data-copy') || '';
+        copyText(text).then(function (ok) {
+          if (ok) {
+            showToast('복사됐어요♡');
+            card.classList.add('is-copied');
+            if (label) label.textContent = '복사됨';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(resetLabel, 1600);
+          } else {
+            showToast('복사가 안 됐어요. 길게 눌러 복사해 주세요');
+          }
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
