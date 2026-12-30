@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F3" />
+  <meta name="color-scheme" content="light" />
+
+  <title>말로 하는 릴스 편집 가이드 | 윤아답게 · 언니도 AI해!</title>
+  <meta name="description" content="편집 버튼 외우느라 포기하셨던 분들, 이동하는 시간에 말로 시켜 보세요. 무료 vs 유료 한눈에 보기 · 왜 클로드 듀엣? · 말로 하는 1→2→3단계 · 그대로 따라 말하기 4가지 · 꿀팁 3가지까지 따뜻하게 정리했어요." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="윤아답게 · AI" />
+  <meta property="og:title" content="말로 하는 릴스 편집 가이드" />
+  <meta property="og:description" content="무료 vs 유료 한눈에 보기 + 왜 클로드 듀엣? + 말로 하는 1→2→3단계 + 그대로 따라 말하기 4가지 + 꿀팁 3가지 + 8단계 체크리스트." />
+
+  <!-- 파비콘: 로즈 하트 (인라인 SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%239C4A60' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+
+  <!-- 폰트: Gowun Batang(제목·감성 문구) + Pretendard(본문·버튼) + Hahmlet Black / Noto Sans KR(자막 폰트 미리보기) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@900&family=Noto+Sans+KR:wght@500&display=swap" />
+
+  <!--
+    ============================================================
+    ‘말로 하는 릴스 편집’ DM 가이드 웹페이지 (단일 HTML · 외부 JS/전송 없음)
+    ------------------------------------------------------------
+    · 위치: downloads/yuna_edit_guide/index.html  (배포 시 yuna-review 루트 아래 /edit/)
+    · 색감·폰트·카드 톤은 review-page/talkbang/index.html(톡방 가이드)의
+      ‘윤아답게 · AI’ 팔레트를 그대로 이어받았어요.
+    · 외부 링크 (모두 새 창 · rel="noopener")
+        - Fish Audio: https://fish.audio · 요금제 https://fish.audio/plan/
+        - Fish Audio MCP 공식 문서: https://docs.fish.audio/overview/mcp
+        - 윤아 소개 · AI 자료: https://jiyoon2750-bot.github.io/yuna-review/bio/
+        - 강의 후기 방명록: https://jiyoon2750-bot.github.io/yuna-review/
+        - 인스타그램: https://www.instagram.com/the.yoonadapge/
+    · 복사 버튼: Fish Audio MCP 주소 1개 + 프롬프트 카드 3개 + 따라 말하기 4개 → 클립보드 복사 + “복사됐어요♡” 토스트
+    · ‘청중 100명’ 프롬프트 카드는 클로드 실제 원문 반영 예정(placeholder)
+    · 8단계 체크리스트: 탭하면 체크 표시(페이지 안에서만, 저장·전송 없음)
+    · 공개 전: 로컬 완성 + 390×844 모바일 스크린샷 검수만 (push/배포는 별도 지시 후)
+    ============================================================
+  -->
+
+  <style>
+    /* ---------- 토큰 (talkbang / review-page와 동일) ---------- */
+    :root {
+      --cream: #FBF7F3;
+      --panel: #F6EEEA;
+      --panel-soft: #FAF3EF;
+      --card: #FFFCFA;
+      --rose: #9C4A60;
+      --rose-deep: #853B52;
+      --rose-tint: #F4E1E6;
+      --rose-tint-soft: #FAEEF1;
+      --rose-line: #E9D2D7;
+      --line: #EBDDD7;
+      --ink: #2E2422;
+      --muted: #6E5D59;
+      --faint: #917D78;
+      --warn-bg: #FBF1E4;
+      --warn-line: #EAD3B8;
+      --warn-ink: #6E4A2F;
+      --warn-deep: #9A5A30;
+
+      --font-serif: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+      --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --shadow-card: 0 26px 50px -32px rgba(120, 58, 76, 0.42), 0 2px 10px rgba(46, 36, 34, 0.04);
+      --shadow-soft: 0 18px 34px -30px rgba(120, 58, 76, 0.45);
+      --radius-card: 30px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--ink);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background:
+        radial-gradient(120% 58% at 50% -8%, #F7E6E8 0%, rgba(247, 230, 232, 0) 62%),
+        radial-gradient(90% 46% at 108% 100%, #F3E5DE 0%, rgba(243, 229, 222, 0) 60%),
+        radial-gradient(80% 40% at -10% 82%, #F6EAE6 0%, rgba(246, 234, 230, 0) 60%),
+        var(--cream);
+      background-repeat: no-repeat;
+    }
+
+    ::selection { background: var(--rose-tint); color: var(--ink); }
+
+    a { color: inherit; }
+    button { font: inherit; letter-spacing: inherit; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ---------- 레이아웃 ---------- */
+    .page {
+      width: min(100% - 32px, 600px);
+      margin: 0 auto;
+      padding: clamp(26px, 7vw, 54px) 0 calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* ---------- 히어로 ---------- */
+    .hero {
+      text-align: center;
+      padding: 2px 4px 20px;
+      animation: fadeUp 0.55s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 14px;
+      padding: 6px 14px 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 252, 250, 0.82);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 20px -16px rgba(156, 74, 96, 0.55);
+    }
+    .brand-badge svg { width: 13px; height: 13px; display: block; color: var(--rose); }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.72rem, 7.9vw, 2.4rem);
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .hero h1 .hl {
+      background: linear-gradient(to top, rgba(244, 214, 221, 0.72) 0%, rgba(244, 214, 221, 0.72) 34%, rgba(244, 214, 221, 0) 34%);
+      padding: 0 2px;
+    }
+
+    .hero-sub {
+      margin: 0 auto;
+      max-width: 25em;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .hero-sub strong { color: var(--rose-deep); font-weight: 600; }
+
+    .hero-orn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      color: #C995A3;
+    }
+    .hero-orn span {
+      display: block;
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201, 149, 163, 0), rgba(201, 149, 163, 0.65));
+    }
+    .hero-orn span:last-child { transform: scaleX(-1); }
+    .hero-orn svg { width: 12px; height: 12px; display: block; }
+
+    /* ---------- 첫인사 노트 ---------- */
+    .note-card {
+      position: relative;
+      margin: 0 0 8px;
+      padding: 22px 20px 16px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      animation: fadeUp 0.6s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .note-card::before {
+      content: "\201C";
+      position: absolute;
+      top: 4px;
+      right: 18px;
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--rose-tint);
+      pointer-events: none;
+    }
+    .note-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 0.97rem;
+      line-height: 1.86;
+      letter-spacing: -0.01em;
+      color: #4D3E3A;
+    }
+    .note-text strong { color: var(--rose-deep); font-weight: 700; }
+    .note-sign {
+      margin: 10px 2px 0;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* ---------- 섹션 ---------- */
+    .sec { margin-top: 34px; scroll-margin-top: 14px; }
+    .sec-head { margin: 0 4px 14px; }
+    .sec-kicker {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--rose);
+      line-height: 1.5;
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.3rem;
+      line-height: 1.48;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .sec-title .soft { font-weight: 400; color: var(--muted); font-size: 0.88em; }
+    .sec-lead {
+      margin: 6px 0 0;
+      font-size: 0.87rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+
+    /* ---------- 버튼 ---------- */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: translateY(1px) scale(0.995); }
+    .btn:focus-visible { outline: 3px solid rgba(156, 74, 96, 0.42); outline-offset: 3px; }
+
+    .btn--primary {
+      border: 1.5px solid transparent;
+      background: linear-gradient(180deg, #A95870 0%, #9C4A60 56%, #8C3F55 100%);
+      color: #FFF9F6;
+      box-shadow: 0 18px 30px -16px rgba(140, 64, 85, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .btn--soft {
+      border: 1.5px solid var(--rose-line);
+      background: #FFFDFB;
+      color: var(--rose-deep);
+      box-shadow: 0 14px 24px -22px rgba(120, 58, 76, 0.55);
+    }
+    @media (hover: hover) {
+      .btn--primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+      .btn--soft:hover { background: var(--rose-tint-soft); border-color: #DDBBC4; transform: translateY(-1px); }
+    }
+
+    /* ---------- 콜아웃 ---------- */
+    .callout {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0 0;
+      padding: 15px 16px 14px;
+      border-radius: 22px;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: #5A3D46;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      line-height: 1.82;
+      letter-spacing: -0.01em;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #FFF9F6;
+      border: 1px solid var(--rose-line);
+      color: var(--rose);
+    }
+    .callout-icon svg { width: 13px; height: 13px; display: block; }
+    .callout strong { color: var(--rose-deep); font-weight: 700; }
+    .callout p { margin: 0; }
+
+    /* ---------- 무료 vs 유료 보드 ---------- */
+    .money-board {
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      padding: 4px 18px;
+    }
+    .money-row {
+      padding: 15px 0 14px;
+      border-bottom: 1px dashed #EBD2D9;
+    }
+    .money-row:last-child { border-bottom: 0; }
+    .money-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .money-name {
+      margin: 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .money-name .money-sub {
+      display: block;
+      font-weight: 500;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .money-tag {
+      flex: 0 0 auto;
+      padding: 4px 10px 5px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .money-tag--free {
+      background: #FFFDFB;
+      border: 1.5px solid var(--rose-line);
+      color: var(--rose-deep);
+    }
+    .money-tag--paid {
+      background: linear-gradient(180deg, #A95870 0%, #8C3F55 100%);
+      border: 1.5px solid transparent;
+      color: #FFF9F6;
+      box-shadow: 0 8px 14px -10px rgba(140, 64, 85, 0.7);
+    }
+    .money-desc {
+      margin: 7px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .money-desc strong { color: var(--ink); font-weight: 600; }
+    .money-desc + .money-desc { margin-top: 4px; }
+    .money-caution {
+      margin: 8px 0 0;
+      padding: 9px 11px 10px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: var(--warn-ink);
+    }
+    .money-caution strong { color: var(--warn-deep); font-weight: 700; }
+
+    /* 자막 폰트 미리보기 */
+    .font-sample {
+      margin-top: 10px;
+      padding: 10px 12px 11px;
+      border-radius: 14px;
+      background: #FAF2EC;
+      border: 1px dashed #E7D5CD;
+    }
+    .font-line + .font-line { margin-top: 8px; }
+    .font-tag {
+      display: block;
+      margin-bottom: 1px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--faint);
+    }
+    .font-hahmlet {
+      display: block;
+      font-family: "Hahmlet", var(--font-serif);
+      font-weight: 900;
+      font-size: 1.3rem;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .font-noto {
+      display: block;
+      font-family: "Noto Sans KR", var(--font-sans);
+      font-weight: 500;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+
+    code.kbd {
+      display: inline;
+      padding: 1px 7px 2px;
+      border-radius: 8px;
+      background: #F8E9EC;
+      border: 1px solid #EFD6DC;
+      color: var(--rose-deep);
+      font-family: var(--font-sans);
+      font-size: 0.86em;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .tlink {
+      color: var(--rose-deep);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: #D9B4BE;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- 스텝 카드 ---------- */
+    .step-card {
+      position: relative;
+      padding: 19px 18px 18px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-text {
+      position: relative;
+      margin: 0 0 12px;
+      padding-left: 17px;
+      font-size: 0.91rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .step-text::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0.64em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      opacity: 0.62;
+    }
+    .step-text strong { color: var(--ink); font-weight: 600; }
+    .step-text code.kbd { white-space: normal; }
+
+    /* 번호 순서 안내 */
+    .howto {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+    }
+    .howto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .howto-no {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .howto-text {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .howto-text strong { color: var(--ink); font-weight: 600; }
+    .howto-note {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--faint);
+    }
+
+    .reflinks {
+      margin: 12px 2px 0;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+      text-align: center;
+    }
+
+    /* URL 원터치 복사 카드 */
+    .url-card {
+      margin: 0;
+      padding: 14px 14px 14px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #FBF1F3 0%, #F8E9EC 100%);
+      border: 1.5px solid #F0DCE1;
+    }
+    .url-label {
+      margin: 0 0 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--faint);
+    }
+    .url-value {
+      margin: 0 0 11px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--rose-deep);
+      word-break: break-all;
+      letter-spacing: 0;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+    .url-copy-btn { min-height: 48px; font-size: 0.93rem; }
+    .url-copy-btn svg { width: 15px; height: 15px; display: block; }
+    .url-copy-btn.is-copied { filter: brightness(1.06); }
+
+    /* 경고 박스 (흔한 실수) */
+    .warn-box {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 13px 14px 12px;
+      border-radius: 18px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-line);
+    }
+    .warn-icon {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #FFF9F1;
+      border: 1px solid var(--warn-line);
+      color: var(--warn-deep);
+    }
+    .warn-icon svg { width: 14px; height: 14px; display: block; }
+    .warn-title {
+      margin: 0 0 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--warn-deep);
+    }
+    .warn-text {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: var(--warn-ink);
+    }
+    .warn-text strong { font-weight: 700; color: #7A4222; }
+    .warn-box code.kbd {
+      background: #FFF7EC;
+      border-color: var(--warn-line);
+      color: var(--warn-deep);
+      white-space: normal;
+    }
+
+    .tipbox {
+      margin-top: 12px;
+      padding: 11px 13px 12px;
+      border-radius: 16px;
+      background: var(--panel-soft);
+      border: 1px dashed #E3CFC9;
+      font-size: 0.83rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .tipbox strong { color: var(--rose-deep); font-weight: 600; }
+    .tipbox code.kbd { white-space: normal; }
+    .tip-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 3px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--rose);
+    }
+    .tip-label svg { width: 12px; height: 12px; display: block; }
+
+    /* ---------- 터진 영상 4가지 기준 ---------- */
+    .crit-card {
+      margin-top: 2px;
+      padding: 14px 14px 13px;
+      border-radius: 18px;
+      background: var(--panel-soft);
+      border: 1px dashed #E3CFC9;
+    }
+    .crit-title {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--rose);
+    }
+    .crit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 5px;
+    }
+    .crit-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .crit-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      opacity: 0.62;
+    }
+    .crit-list strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- 프롬프트 카드 ---------- */
+    .prompt-group { margin-top: 18px; }
+    .prompt-group-head { margin: 0 4px 10px; }
+    .prompt-group-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .prompt-group-note {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+
+    .prompts { display: grid; gap: 11px; }
+
+    .prompt-copy {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 14px 14px 14px;
+      border: 1.5px solid #EEDBD7;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #FFFCFA 0%, #FCF4F0 100%);
+      box-shadow: var(--shadow-soft);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (hover: hover) {
+      .prompt-copy:hover { border-color: var(--rose-line); background: #FFFDFC; }
+    }
+    .prompt-copy:active { transform: scale(0.992); }
+    .prompt-copy:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .prompt-copy.is-copied {
+      border-color: var(--rose);
+      background: linear-gradient(180deg, #FFFAF9 0%, #FBF0F2 100%);
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .prompt-title {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .prompt-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .prompt-when {
+      font-size: 0.75rem;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+    .prompt-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px 6px 9px;
+      border-radius: 999px;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .prompt-btn svg { width: 14px; height: 14px; display: block; }
+    .prompt-copy.is-copied .prompt-btn {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFF9F6;
+    }
+
+    .prompt-text {
+      display: block;
+      padding: 11px 12px 11px;
+      border-radius: 14px;
+      background: #FAF2EC;
+      border: 1px dashed #E7D5CD;
+      font-size: 0.88rem;
+      line-height: 1.74;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- 말로 시키는 예시 (버블) ---------- */
+    .say-box {
+      margin: 0 0 14px;
+      padding: 14px 12px 15px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FBF1F3 0%, #F8E9EC 100%);
+      border: 1.5px solid #F0DCE1;
+      text-align: center;
+    }
+    .say-label {
+      margin: 0 0 3px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--faint);
+    }
+    .say-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--rose-deep);
+    }
+    .say-text + .say-text { margin-top: 2px; }
+
+    /* ---------- 8단계 체크리스트 ---------- */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+    .check-item { margin: 0; }
+    .check-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      margin: 0;
+      padding: 13px 14px 13px 13px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .check-btn:active { transform: scale(0.995); }
+    .check-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .check-no {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.86rem;
+      line-height: 1;
+    }
+    .check-tick { display: none; width: 14px; height: 14px; }
+    .check-body { flex: 1; min-width: 0; }
+    .check-title {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.97rem;
+      line-height: 1.52;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .check-sub {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .check-btn[aria-pressed="true"] {
+      background: linear-gradient(180deg, #FFFAF9 0%, #FBF0F2 100%);
+      border-color: var(--rose-line);
+    }
+    .check-btn[aria-pressed="true"] .check-no {
+      background: linear-gradient(180deg, #A95870 0%, #8C3F55 100%);
+      border-color: transparent;
+      color: #FFF9F6;
+    }
+    .check-btn[aria-pressed="true"] .check-num { display: none; }
+    .check-btn[aria-pressed="true"] .check-tick { display: block; }
+    .check-btn[aria-pressed="true"] .check-title { color: var(--muted); }
+
+    .check-progress {
+      margin: 12px 2px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--rose-deep);
+    }
+
+    /* ---------- 토스트 ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      z-index: 50;
+      max-width: calc(100vw - 40px);
+      padding: 11px 21px 12px;
+      border-radius: 999px;
+      background: var(--rose-deep);
+      color: #FFF9F6;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 16px 30px -14px rgba(85, 45, 60, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- 마무리 ---------- */
+    .closing {
+      margin-top: 30px;
+      padding: 24px 18px 20px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .closing-text {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 0.97rem;
+      line-height: 1.9;
+      letter-spacing: -0.01em;
+      color: #4D3E3A;
+    }
+    .closing-text .closing-hi {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .closing-text strong { color: var(--rose-deep); font-weight: 700; }
+    .btn-stack { display: grid; gap: 10px; }
+
+    /* ---------- 푸터 ---------- */
+    .foot {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--faint);
+    }
+    .foot-brand {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+    .foot-brand .dot { color: var(--rose); margin: 0 4px; }
+    .foot-link {
+      display: inline-block;
+      padding: 4px 6px;
+      font-size: 0.79rem;
+      letter-spacing: 0.01em;
+      color: var(--faint);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .foot-link:hover { color: var(--rose); border-bottom-color: var(--rose-line); }
+    .foot-note {
+      max-width: 27em;
+      margin: 8px auto 0;
+      font-size: 0.72rem;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+
+
+    /* ---------- 목차 칩 ---------- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 16px 0 0;
+    }
+    .toc-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px 8px;
+      border-radius: 999px;
+      background: rgba(255, 252, 250, 0.86);
+      border: 1px solid var(--rose-line);
+      color: var(--rose-deep);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    @media (hover: hover) {
+      .toc-chip:hover { background: var(--rose-tint-soft); border-color: #DDBBC4; }
+    }
+
+    /* ---------- 무료로도 되는 것 · 무료일 때 걸리는 것 ---------- */
+    .free-card {
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 16px 16px;
+    }
+    .free-headline {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .free-headline strong { color: var(--rose-deep); }
+    .free-col {
+      padding: 12px 13px 12px;
+      border-radius: 18px;
+    }
+    .free-col + .free-col { margin-top: 9px; }
+    .free-col--ok {
+      background: #FAF2F4;
+      border: 1px solid var(--rose-line);
+    }
+    .free-col--warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+    }
+    .free-col-title {
+      margin: 0 0 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--rose-deep);
+    }
+    .free-col--warn .free-col-title { color: var(--warn-deep); }
+    .free-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .free-list li {
+      position: relative;
+      padding-left: 19px;
+      font-size: 0.88rem;
+      line-height: 1.68;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .free-list li strong { color: var(--ink); font-weight: 600; }
+    .free-list li code.kbd { white-space: normal; }
+    .free-col--ok .free-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 1px;
+      top: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--rose);
+    }
+    .free-col--warn .free-list li::before {
+      content: "!";
+      position: absolute;
+      left: 0;
+      top: 0.44em;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--warn-deep);
+      color: #FFF9F1;
+      font-size: 0.62rem;
+      font-weight: 700;
+      line-height: 15px;
+      text-align: center;
+    }
+    .free-em {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 8px 2px;
+      border-radius: 8px;
+      background: #FFF9F1;
+      border: 1px solid var(--warn-line);
+      font-style: normal;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--warn-deep);
+    }
+    .free-card + .money-board { margin-top: 14px; }
+
+    /* ---------- 왜 굳이 ‘클로드 듀엣’ ---------- */
+    .duet-card {
+      padding: 19px 17px 16px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, #FFFCFA 0%, #FBEDF0 100%);
+      border: 1.5px solid var(--rose-line);
+      box-shadow: var(--shadow-card);
+    }
+    .duet-lead {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--rose-deep);
+    }
+    .duet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+    }
+    .duet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .duet-no {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #FFF9F6;
+      border: 1px solid var(--rose-line);
+      color: var(--rose);
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .duet-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .duet-text strong { display: block; color: var(--ink); font-weight: 700; }
+    .duet-foot {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed #E7CDD4;
+      font-family: var(--font-serif);
+      font-size: 0.93rem;
+      line-height: 1.7;
+      text-align: center;
+      color: var(--muted);
+    }
+    .duet-foot strong { color: var(--rose-deep); font-weight: 700; }
+
+    /* ---------- 핵심 실행 순서 1 → 2 → 3 ---------- */
+    .flow-list { display: grid; gap: 16px; }
+    .flow-card {
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .flow-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px 14px 16px;
+      background: linear-gradient(180deg, #FBF1F3 0%, #FAF3EF 100%);
+      border-bottom: 1px solid var(--rose-line);
+    }
+    .flow-num {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #A95870 0%, #8C3F55 100%);
+      color: #FFF9F6;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 12px 20px -12px rgba(140, 64, 85, 0.7);
+    }
+    .flow-head-text { min-width: 0; }
+    .flow-kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      color: var(--rose);
+    }
+    .flow-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.04rem;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .flow-body { padding: 14px 16px 17px; }
+    .flow-say {
+      margin: 0 0 12px;
+      padding: 11px 13px 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FBF1F3 0%, #F8E9EC 100%);
+      border: 1.5px solid #F0DCE1;
+    }
+    .flow-say-label {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--rose);
+    }
+    .flow-say-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.0rem;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      color: var(--rose-deep);
+    }
+    .flow-prompt { margin-top: 14px; }
+    .flow-prompt-label {
+      margin: 0 2px 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      color: var(--rose);
+    }
+    .flow-link {
+      margin: 12px 2px 0;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .advice-box {
+      padding: 15px 15px 14px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #FFF6EA 0%, #FBECD9 100%);
+      border: 1.5px solid var(--warn-line);
+      text-align: center;
+    }
+    .advice-label {
+      margin: 0 0 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--warn-deep);
+    }
+    .advice-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.0rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #6E4A2F;
+    }
+    .advice-text strong { color: var(--warn-deep); font-weight: 700; }
+
+    /* 원문 반영 예정 프롬프트 카드 */
+    .prompt-copy.is-pending {
+      border-style: dashed;
+      border-color: #DDBBC4;
+      background: linear-gradient(180deg, #FFFCFA 0%, #FBF3EF 100%);
+    }
+    .prompt-text--pending {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--rose-deep);
+    }
+    .pending-note {
+      display: block;
+      margin-top: 8px;
+      padding: 9px 11px 10px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: var(--warn-ink);
+    }
+
+    /* ---------- 그대로 따라 말하기 카드 ---------- */
+    .speech-list { display: grid; gap: 11px; }
+    .speech-copy {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 14px 14px 14px;
+      border: 1.5px solid #EEDBD7;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #FFFCFA 0%, #FCF4F0 100%);
+      box-shadow: var(--shadow-soft);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (hover: hover) {
+      .speech-copy:hover { border-color: var(--rose-line); background: #FFFDFC; }
+    }
+    .speech-copy:active { transform: scale(0.992); }
+    .speech-copy:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .speech-copy.is-copied {
+      border-color: var(--rose);
+      background: linear-gradient(180deg, #FFFAF9 0%, #FBF0F2 100%);
+    }
+    .speech-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .speech-no {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #A95870 0%, #8C3F55 100%);
+      color: #FFF9F6;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .speech-when {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.99rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .speech-quote {
+      display: block;
+      padding: 12px 13px 12px;
+      border-radius: 16px;
+      background: #FAF2EC;
+      border: 1px dashed #E7D5CD;
+      border-left: 3px solid #D9B4BE;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .speech-hint {
+      display: block;
+      margin: 8px 2px 0;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--faint);
+    }
+    .speech-copy.is-copied .prompt-btn {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFF9F6;
+    }
+
+    /* ---------- 꿀팁 3가지 ---------- */
+    .tips-block { margin-top: 22px; }
+    .tips-head { margin: 0 4px 10px; }
+    .tips-kicker {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--rose);
+    }
+    .tips-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.18rem;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .tip-cards { display: grid; gap: 10px; }
+    .tip-card {
+      padding: 14px 15px 14px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid rgba(156, 74, 96, 0.10);
+      box-shadow: var(--shadow-soft);
+    }
+    .tip-no {
+      display: inline-block;
+      padding: 2px 9px 3px;
+      border-radius: 999px;
+      background: var(--rose-tint-soft);
+      border: 1px solid var(--rose-line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      color: var(--rose-deep);
+    }
+    .tip-name {
+      margin: 6px 0 4px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.0rem;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .tip-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: #4B3B37;
+    }
+    .tip-text strong { color: var(--rose-deep); font-weight: 600; }
+
+    /* ---------- 애니메이션 ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 339px) {
+      .money-top { flex-wrap: wrap; }
+      .money-tag { order: 3; }
+    }
+
+    @media (min-width: 720px) {
+      .page { padding-top: 64px; }
+      .hero { padding-bottom: 26px; }
+      .hero-sub { font-size: 0.98rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ============ 상단 헤더 ============ -->
+    <header class="hero">
+      <p class="brand-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        윤아답게 · 언니도 AI해!
+      </p>
+
+      <h1>말로 하는<br><span class="hl">릴스 편집 가이드</span></h1>
+
+      <p class="hero-sub">
+        편집 버튼 외우느라 포기하셨던 분들,<br>
+        <strong>이동하는 시간에 말로 시켜 보세요.</strong><br>
+        댓글에 ‘편집’ 남겨 준 언니들을 위한 가이드예요 ☺️
+      </p>
+
+      <div class="hero-orn" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ 윤아 인사 노트 ============ -->
+      <section class="note-card" aria-label="윤아가 전하는 인사">
+        <p class="note-text">
+          언니들!! 댓글에 <strong>‘편집’</strong> 남겨 줘서 너무 고마워요!<br>
+          저도 편집 버튼 앞에서 멈추던 사람인데, 요즘은 이동하는 시간에 말로 시켜요.<br>
+          지금 보시는 이 영상도 그렇게 만든 거예요ㅋㅋ<br>
+          뭐가 무료고 뭐가 유료인지, <strong>말로 정확히 뭐라고 시키는지</strong>도 솔직하게 다 적어 뒀으니 천천히 따라와 주세요!
+        </p>
+        <p class="note-sign">— 윤아가</p>
+      </section>
+
+      <nav class="toc" aria-label="이 가이드 목차">
+        <a class="toc-chip" href="#sec-cost">무료 vs 유료</a>
+        <a class="toc-chip" href="#sec-why">왜 듀엣?</a>
+        <a class="toc-chip" href="#sec-flow">1→2→3단계</a>
+        <a class="toc-chip" href="#sec-say">따라 말하기 4</a>
+        <a class="toc-chip" href="#sec-audio">내 목소리 연결</a>
+        <a class="toc-chip" href="#sec-checklist">체크리스트</a>
+      </nav>
+
+      <!-- ============ 1. 무료 vs 유료 한눈에 보기 ============ -->
+      <section class="sec" aria-labelledby="sec-cost">
+        <div class="sec-head">
+          <span class="sec-kicker">시작하기 전에 솔직하게</span>
+          <h2 class="sec-title" id="sec-cost">무료 vs 유료, 한눈에 보기</h2>
+          <p class="sec-lead">무료 계정에서도 파일 만들기·짧은 편집은 가능해요! 다만 제처럼 말로 앞뒤 다 챙기는 <strong>Claude Duet</strong>은 유료 플랜 기능이고, 무료 Claude에는 아래 <strong>범위·제한</strong>이 있어요. 투명하게 정리해 둘게요.</p>
+        </div>
+
+        <div class="free-card">
+          <p class="free-headline">무료 계정에서도 <strong>파일 만들기·짧은 편집은 가능!</strong></p>
+          <div class="free-col free-col--ok">
+            <p class="free-col-title">무료로도 되는 것</p>
+            <ul class="free-list">
+              <li>짧은 영상 <strong>컷 편집 · 자막 · 제목 넣기</strong></li>
+              <li><strong>릴스 대본 · 스토리보드</strong> 짜기</li>
+              <li><strong>Canva</strong> 같은 앱 연결 · 스킬 사용</li>
+            </ul>
+          </div>
+          <div class="free-col free-col--warn">
+            <p class="free-col-title">무료일 때 걸리는 것</p>
+            <ul class="free-list">
+              <li><strong>파일 크기</strong> — 파일당 <strong>30MB</strong> 제한이 걸릴 수 있어요. 갤럭시로 찍은 고화질 영상은 1분도 안 돼서 넘기 쉬워요.<br><em class="free-em">유료는 최대 400MB</em></li>
+              <li><strong>사용량</strong> — Pro보다 한도가 적어서, 영상 하나를 수정하다 중간에 멈출 수 있어요.</li>
+              <li><strong>모델</strong> — 상위 모델 <code class="kbd">Opus</code>는 Pro부터 쓸 수 있어요. (2026년 2월 기준)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="money-board">
+          <div class="money-row">
+            <div class="money-top">
+              <h3 class="money-name">Claude 커스텀 커넥터 <span class="money-sub">Fish Audio 연결</span></h3>
+              <span class="money-tag money-tag--free">무료 가능</span>
+            </div>
+            <p class="money-desc">Claude 무료 계정도 <strong>커스텀 커넥터 1개</strong>까지 연결할 수 있어요.</p>
+          </div>
+
+          <div class="money-row">
+            <div class="money-top">
+              <h3 class="money-name">Fish Audio <span class="money-sub">내 목소리 등록·연결</span></h3>
+              <span class="money-tag money-tag--free">무료 가능</span>
+            </div>
+            <p class="money-desc">무료 플랜은 <strong>월 8,000 크레딧</strong>이에요. 공식 요금표 기준 <strong>1회 500자(characters)</strong>까지 생성되고, MCP에서는 <strong>UTF-8 바이트당 크레딧</strong>이 차감돼요. 긴 대본은 <strong>문단별로 나눠서</strong> 생성하고, 생성 전에 <strong>크레딧 확인</strong>하는 습관 꼭 들여요!</p>
+            <p class="money-caution"><strong>상업용 주의!</strong> 무료 플랜에서 만든 음성은 <strong>개인 비상업용</strong>으로만 쓸 수 있어요. 광고·사업용 릴스에 쓸 때는 상업적 이용이 허용된 플랜인지, 음성 권리는 괜찮은지 꼭 확인해 주세요.</p>
+          </div>
+
+          <div class="money-row">
+            <div class="money-top">
+              <h3 class="money-name">Claude Duet <span class="money-sub">폰에서 말로 편집</span></h3>
+              <span class="money-tag money-tag--paid">유료 필수</span>
+            </div>
+            <p class="money-desc">Pro 이상이 필요해요. 웹 결제는 월 <code class="kbd">$20</code> + 부가세 ≈ 약 2만 9천 원대, 아이폰 앱은 <code class="kbd">33,000원</code>이라 <strong>웹 결제가 더 저렴</strong>해요.</p>
+            <p class="money-desc">제처럼 <strong>말로 앞뒤 다 챙기는 편집</strong>은 이 Duet에서 해요. 무료 Claude와 뭐가 다른지는 바로 아래에서 이어서 설명할게요!</p>
+          </div>
+
+          <div class="money-row">
+            <div class="money-top">
+              <h3 class="money-name">자막 폰트</h3>
+              <span class="money-tag money-tag--free">무료 (OFL)</span>
+            </div>
+            <p class="money-desc">타이틀 <code class="kbd">Hahmlet Black</code> · 대사 자막 <code class="kbd">Noto Sans KR</code> — 둘 다 구글 무료 폰트(OFL)라 영상에 써도 돼요.</p>
+            <div class="font-sample" aria-label="자막 폰트 미리보기">
+              <p class="font-line">
+                <span class="font-tag">타이틀 · Hahmlet Black</span>
+                <span class="font-hahmlet">말로 하는 편집</span>
+              </p>
+              <p class="font-line">
+                <span class="font-tag">대사 자막 · Noto Sans KR</span>
+                <span class="font-noto">이렇게 말로 시켜 봤어요</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <p><strong>정리하면!</strong> 무료 계정에서도 파일 만들기·짧은 편집은 해 볼 수 있어요. 다만 파일 <strong>30MB</strong>·사용량 제한에 걸릴 수 있으니, 제처럼 <strong>말로 앞뒤 다 챙기는 Claude Duet</strong>은 Pro(유료)로 시작하면 돼요. 웹에서 결제하면 아이폰 앱보다 싸요!</p>
+        </div>
+      </section>
+
+      <!-- ============ 2. 왜 굳이 ‘클로드 듀엣’으로 말로 편집할까? ============ -->
+      <section class="sec" aria-labelledby="sec-why">
+        <div class="sec-head">
+          <span class="sec-kicker">다른 방법 말고, 굳이 듀엣인 이유</span>
+          <h2 class="sec-title" id="sec-why">왜 굳이 ‘클로드 듀엣’으로<br>말로 편집할까?</h2>
+          <p class="sec-lead">영상만 뚝 잘라 주는 게 아니에요. 앞뒤로 챙겨야 할 것까지 알아서 챙겨 주거든요!</p>
+        </div>
+
+        <div class="duet-card">
+          <p class="duet-lead">단순히 영상만 자르는 게 아니라 —</p>
+          <ul class="duet-list">
+            <li class="duet-item">
+              <span class="duet-no" aria-hidden="true">1</span>
+              <p class="duet-text"><strong>앞뒤로 챙겨야 할 부분을 알아서 챙겨 줘요</strong> 첫 화면·자막 위치·끝 멘트·마무리 순서까지요.</p>
+            </li>
+            <li class="duet-item">
+              <span class="duet-no" aria-hidden="true">2</span>
+              <p class="duet-text"><strong>나레이션(내 목소리)까지 자동으로</strong> Fish Audio로 연결해 둔 내 목소리가 알아서 붙어요.</p>
+            </li>
+            <li class="duet-item">
+              <span class="duet-no" aria-hidden="true">3</span>
+              <p class="duet-text"><strong>AI 비서 단톡방 의견대로 수정하고 보고까지</strong> 단톡방에서 나온 의견대로 고치고, 뭘 바꿨는지 보고까지 한 번에 끝나요.</p>
+            </li>
+          </ul>
+          <p class="duet-foot">그래서 ‘영상 자르기’가 아니라 <strong>‘릴스 완성’</strong>을 맡기는 거예요.</p>
+        </div>
+      </section>
+
+      <!-- ============ 3. 핵심 실행 순서 1 → 2 → 3 ============ -->
+      <section class="sec" aria-labelledby="sec-flow">
+        <div class="sec-head">
+          <span class="sec-kicker">핵심 실행 순서</span>
+          <h2 class="sec-title" id="sec-flow">말로 하는 편집,<br>1 → 2 → 3단계</h2>
+          <p class="sec-lead">순서만 기억하세요. ① 잘 나온 영상 분석 → ② 내 영상 학습 → ③ 마이크로 말로 지시! 각 단계마다 <strong>말로 하는 방법</strong>과 <strong>복사용 프롬프트</strong>를 붙여 뒀어요.</p>
+        </div>
+
+        <div class="flow-list">
+
+          <!-- 1단계 -->
+          <article class="flow-card" aria-labelledby="flow-t1">
+            <div class="flow-head">
+              <span class="flow-num" aria-hidden="true">1</span>
+              <div class="flow-head-text">
+                <span class="flow-kicker">1단계 · 먼저 분석</span>
+                <h3 class="flow-title" id="flow-t1">미리 잘 나온 영상 / 레퍼런스 분석하기</h3>
+              </div>
+            </div>
+            <div class="flow-body">
+              <p class="step-text">편집 버튼을 외우는 게 아니라, <strong>잘된 영상이 왜 잘됐는지 먼저 보고</strong> 그 순서대로 말로 시키는 거예요.</p>
+              <div class="flow-say">
+                <span class="flow-say-label">말로는 이렇게</span>
+                <p class="flow-say-text">“이 영상 분석해 줘. 폰트랑 자막 위치, 내용 공식도 같이 알려 줘.”</p>
+              </div>
+              <div class="crit-card">
+                <p class="crit-title">분석할 때 꼭 챙겨 볼 것</p>
+                <ul class="crit-list">
+                  <li>초·분별 <strong>터지는 포인트</strong></li>
+                  <li><strong>반전</strong> 구간은 어디인지</li>
+                  <li><strong>폰트 · 자막 위치</strong> — 얼굴을 안 가리게 잡았는지</li>
+                  <li><strong>내용 공식 정리</strong> — 고민 → 해결 흐름, 핵심 정보는 <strong>최대한 마지막에</strong></li>
+                  <li><strong>사람들이 느끼는 불편함에서 시작</strong>하는지</li>
+                </ul>
+              </div>
+              <div class="flow-prompt">
+                <p class="flow-prompt-label">복사해서 그대로 쓰는 분석 프롬프트</p>
+                <button type="button" class="prompt-copy" data-name="① 레퍼런스 · 터진 영상 분석 프롬프트"
+                  data-copy="첨부한 영상(잘 나온 내 영상이나 레퍼런스)을 분석해 줘.&#10;&#10;① 초·분별로 사람들이 언제 터지는지(머무르는 포인트)&#10;② 반전 구간은 어디인지&#10;③ 어떤 폰트를 쓰고, 자막을 어디에 배치했는지&#10;④ 내용 공식 — 어떤 고민을 던지고 어떤 해결을 보여 주는지, 핵심 정보는 최대한 마지막에 배치했는지&#10;⑤ 사람들이 느끼는 불편함에서 시작하는지&#10;&#10;이 내용을 초 단위로 정리해 주고, 내 새 영상에 그대로 적용할 수 있게 ‘터지는 순서’ 템플릿으로 다시 정리해 줘.">
+                  <span class="prompt-head">
+                    <span class="prompt-title">
+                      <span class="prompt-name">① 레퍼런스 · 터진 영상 분석 프롬프트</span>
+                      <span class="prompt-when">편집 전에 제일 먼저</span>
+                    </span>
+                    <span class="prompt-btn">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                      <span class="prompt-btn-label">복사</span>
+                    </span>
+                  </span>
+                  <span class="prompt-text">첨부한 영상(잘 나온 내 영상이나 레퍼런스)을 분석해 줘.
+
+① 초·분별로 사람들이 언제 터지는지(머무르는 포인트)
+② 반전 구간은 어디인지
+③ 어떤 폰트를 쓰고, 자막을 어디에 배치했는지
+④ 내용 공식 — 어떤 고민을 던지고 어떤 해결을 보여 주는지, 핵심 정보는 최대한 마지막에 배치했는지
+⑤ 사람들이 느끼는 불편함에서 시작하는지
+
+이 내용을 초 단위로 정리해 주고, 내 새 영상에 그대로 적용할 수 있게 ‘터지는 순서’ 템플릿으로 다시 정리해 줘.</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2단계 -->
+          <article class="flow-card" aria-labelledby="flow-t2">
+            <div class="flow-head">
+              <span class="flow-num" aria-hidden="true">2</span>
+              <div class="flow-head-text">
+                <span class="flow-kicker">2단계 · 내 영상 학습</span>
+                <h3 class="flow-title" id="flow-t2">내 영상 먼저 학습 + ‘청중 100명’ 분석</h3>
+              </div>
+            </div>
+            <div class="flow-body">
+              <p class="step-text">이제 <strong>내 영상</strong>을 올려서, 클로드가 내 스타일을 먼저 배우게 해요. 그다음 <strong>‘청중 100명’ 분석 프롬프트</strong>로 문제점과 앞으로의 개선 방법을 받아요.</p>
+              <div class="flow-say">
+                <span class="flow-say-label">말로는 이렇게</span>
+                <p class="flow-say-text">“이 영상 내 거야. 먼저 학습해 두고, 문제점이랑 앞으로 개선할 방법 알려 줘.”</p>
+              </div>
+              <div class="crit-card">
+                <p class="crit-title">이 순서로 피드백을 받아요</p>
+                <ul class="crit-list">
+                  <li><strong>내 영상 먼저 학습</strong> — 클로드가 내 영상 톤을 배워요</li>
+                  <li><strong>문제점 제시</strong> — 어디가 아쉬운지, 왜 이탈하는지 짚어 줘요</li>
+                  <li><strong>앞으로 개선 방법 제시</strong> — 다음에 어떻게 고칠지 알려 줘요</li>
+                </ul>
+              </div>
+              <div class="flow-prompt">
+                <p class="flow-prompt-label">복사해서 그대로 쓰는 ‘청중 100명’ 프롬프트</p>
+                <button type="button" class="prompt-copy is-pending" data-name="② ‘청중 100명’ 분석 프롬프트 (클로드 실제 원문 반영 예정)"
+                  data-copy="[클로드 실제 원문 반영 예정]">
+                  <span class="prompt-head">
+                    <span class="prompt-title">
+                      <span class="prompt-name">② ‘청중 100명’ 분석 프롬프트</span>
+                      <span class="prompt-when">내 영상 학습시킬 때 · 원문 반영 예정</span>
+                    </span>
+                    <span class="prompt-btn">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                      <span class="prompt-btn-label">복사</span>
+                    </span>
+                  </span>
+                  <span class="prompt-text prompt-text--pending">[클로드 실제 원문 반영 예정]</span>
+                  <span class="pending-note">대표님이 실제로 쓰시는 ‘청중 100명’ 분석 프롬프트 <strong>원문을 클로드에게 받아서</strong> 그대로 넣을 예정이에요. 지금은 임의로 지어내지 않고 비워 둘게요!</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3단계 -->
+          <article class="flow-card" aria-labelledby="flow-t3">
+            <div class="flow-head">
+              <span class="flow-num" aria-hidden="true">3</span>
+              <div class="flow-head-text">
+                <span class="flow-kicker">3단계 · 마이크로 말로 지시</span>
+                <h3 class="flow-title" id="flow-t3">마이크 버튼으로 말로 지시하기</h3>
+              </div>
+            </div>
+            <div class="flow-body">
+              <p class="step-text">이제 클로드 입력창의 <strong>마이크 버튼</strong>을 누르고 말로 시키면 돼요. 말이 글로 바뀌어 들어가고, 그대로 편집이 시작돼요!</p>
+              <div class="say-box">
+                <p class="say-label">말로는 이렇게</p>
+                <p class="say-text">“이 부분 잘라 줘”</p>
+                <p class="say-text">“자막은 여기만 넣어 줘”</p>
+              </div>
+              <div class="advice-box">
+                <p class="advice-label">꼭 기억하세요</p>
+                <p class="advice-text">“초반에는 바로 원하는 결과가 나오지 않아요!<br>반복 학습을 통해 <strong>내가 원하는 영상 톤</strong>을 만들어 가는 게 중요해요^^”</p>
+              </div>
+              <p class="flow-link">더 구체적으로 뭐라고 말할지는 아래 <a class="tlink" href="#sec-say">‘그대로 따라 말하기’</a> 4가지를 그대로 읽어 보세요! 내 목소리 연결은 <a class="tlink" href="#sec-audio">‘준비 · 내 목소리 연결하기’</a>에서 먼저 해 둬요.</p>
+              <div class="flow-prompt">
+                <p class="flow-prompt-label">한 번에 길게 시킬 때 붙여 넣는 프롬프트</p>
+                <button type="button" class="prompt-copy" data-name="③ 말로 편집 지시 프롬프트"
+                  data-copy="첨부한 원본 영상으로 30~40초 세로 릴스(1080×1920, 30fps)를 말로 편집해 줘.&#10;&#10;[대본 순서]&#10;① 결과 먼저 — “지금 보시는 이 영상도 말로 편집한 거예요”&#10;② 고민 — 시청자가 겪는 문제&#10;③ 반전 — “이게 되네?ㅋㅋ”&#10;④ 증거 — 숫자로 보여 주는 결과&#10;⑤ 방법 공개 — 어떻게 했는지&#10;⑥ 댓글 키워드 — “편집”&#10;&#10;[첫 화면 공식]&#10;내 얼굴 크게 + 두 줄 타이틀(포인트 단어만 핑크) + 아래 한마디&#10;※ 인물이 없는 첫 화면은 사람들이 안 봐요!&#10;&#10;[자막]&#10;타이틀은 Hahmlet Black, 대사 자막은 Noto Sans KR.&#10;긴 문장은 두 화면으로 나누고, 앞뒤가 이야기로 이어지게 해 줘.&#10;&#10;[진행 순서]&#10;저화질로 먼저 보여 줘 → 내가 말로 수정할 부분을 알려 주면 고쳐 줘 → 확인받은 뒤 고화질(1080×1920, 30fps)로 내보내 줘.&#10;&#10;[기본 원칙]&#10;원본 색·얼굴 톤 유지, 흔들리는 영상은 보정, 다른 사람 얼굴은 모자이크.&#10;현장 소리는 살리되 내레이션과 겹치지 않게 해 줘.&#10;음악(BGM)은 넣지 말고, 최종 업로드도 내가 직접 할게.">
+                  <span class="prompt-head">
+                    <span class="prompt-title">
+                      <span class="prompt-name">③ 말로 편집 지시 프롬프트</span>
+                      <span class="prompt-when">한 번에 길게 시킬 때</span>
+                    </span>
+                    <span class="prompt-btn">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                      <span class="prompt-btn-label">복사</span>
+                    </span>
+                  </span>
+                  <span class="prompt-text">첨부한 원본 영상으로 30~40초 세로 릴스(1080×1920, 30fps)를 말로 편집해 줘.
+
+[대본 순서]
+① 결과 먼저 — “지금 보시는 이 영상도 말로 편집한 거예요”
+② 고민 — 시청자가 겪는 문제
+③ 반전 — “이게 되네?ㅋㅋ”
+④ 증거 — 숫자로 보여 주는 결과
+⑤ 방법 공개 — 어떻게 했는지
+⑥ 댓글 키워드 — “편집”
+
+[첫 화면 공식]
+내 얼굴 크게 + 두 줄 타이틀(포인트 단어만 핑크) + 아래 한마디
+※ 인물이 없는 첫 화면은 사람들이 안 봐요!
+
+[자막]
+타이틀은 Hahmlet Black, 대사 자막은 Noto Sans KR.
+긴 문장은 두 화면으로 나누고, 앞뒤가 이야기로 이어지게 해 줘.
+
+[진행 순서]
+저화질로 먼저 보여 줘 → 내가 말로 수정할 부분을 알려 주면 고쳐 줘 → 확인받은 뒤 고화질(1080×1920, 30fps)로 내보내 줘.
+
+[기본 원칙]
+원본 색·얼굴 톤 유지, 흔들리는 영상은 보정, 다른 사람 얼굴은 모자이크.
+현장 소리는 살리되 내레이션과 겹치지 않게 해 줘.
+음악(BGM)은 넣지 말고, 최종 업로드도 내가 직접 할게.</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 4. 그대로 따라 말하기 4 + 꿀팁 3 ============ -->
+      <section class="sec" aria-labelledby="sec-say">
+        <div class="sec-head">
+          <span class="sec-kicker">제일 궁금했을 그 질문</span>
+          <h2 class="sec-title" id="sec-say">그대로 따라 말하기<br><span class="soft">실전 음성 예시 4가지</span></h2>
+          <p class="sec-lead">클로드 입력창의 마이크 버튼을 누르고, 이 문장을 <strong>그대로</strong> 읽어 보세요! 카드를 탭하면 문장이 복사돼요.</p>
+        </div>
+
+        <div class="speech-list">
+          <button type="button" class="speech-copy" data-name="따라 말하기 ① 영상 올린 직후"
+            data-copy="이 영상 30초 안쪽으로 줄여 줘. 말 더듬거나 쉬는 부분 다 잘라 주고, 맨 앞은 제일 궁금한 말로 시작해 줘.">
+            <span class="speech-top">
+              <span class="speech-no" aria-hidden="true">1</span>
+              <span class="speech-when">영상 올린 직후</span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="speech-quote">이 영상 30초 안쪽으로 줄여 줘. 말 더듬거나 쉬는 부분 다 잘라 주고, 맨 앞은 제일 궁금한 말로 시작해 줘.</span>
+            <span class="speech-hint">영상을 첨부하자마자 마이크를 누르고</span>
+          </button>
+
+          <button type="button" class="speech-copy" data-name="따라 말하기 ② 자막·폰트 지시"
+            data-copy="제목은 Hahmlet Black, 대사 자막은 Noto Sans KR로 넣어 줘. 얼굴 안 가리게 목 아래쪽에 배치해 줘.">
+            <span class="speech-top">
+              <span class="speech-no" aria-hidden="true">2</span>
+              <span class="speech-when">자막·폰트 지시</span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="speech-quote">제목은 Hahmlet Black, 대사 자막은 Noto Sans KR로 넣어 줘. 얼굴 안 가리게 목 아래쪽에 배치해 줘.</span>
+            <span class="speech-hint">자막을 넣어 달라고 할 때</span>
+          </button>
+
+          <button type="button" class="speech-copy" data-name="따라 말하기 ③ 내 목소리 더빙"
+            data-copy="이 부분 나레이션 내 목소리로 넣어 줘. [친한 언니한테 수다 떨듯] 자연스럽게 읽어 줘.">
+            <span class="speech-top">
+              <span class="speech-no" aria-hidden="true">3</span>
+              <span class="speech-when">내 목소리 더빙</span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="speech-quote">이 부분 나레이션 내 목소리로 넣어 줘. [친한 언니한테 수다 떨듯] 자연스럽게 읽어 줘.</span>
+            <span class="speech-hint">내 목소리로 읽어 달라고 할 때</span>
+          </button>
+
+          <button type="button" class="speech-copy" data-name="따라 말하기 ④ 저화질 보고 수정 요청"
+            data-copy="14초쯤 자막이 좀 겹쳐. 살짝 올려 주고, 끝 멘트는 더 따뜻하게 바꿔 줘. 고친 건 저화질로 먼저 보여 줘!">
+            <span class="speech-top">
+              <span class="speech-no" aria-hidden="true">4</span>
+              <span class="speech-when">저화질 보고 수정 요청</span>
+              <span class="prompt-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span class="prompt-btn-label">복사</span>
+              </span>
+            </span>
+            <span class="speech-quote">14초쯤 자막이 좀 겹쳐. 살짝 올려 주고, 끝 멘트는 더 따뜻하게 바꿔 줘. 고친 건 저화질로 먼저 보여 줘!</span>
+            <span class="speech-hint">저화질로 잘 나오는지 본 뒤에</span>
+          </button>
+        </div>
+
+        <div class="tips-block">
+          <div class="tips-head">
+            <span class="tips-kicker">따라 말하는 사이에 쏙</span>
+            <h3 class="tips-title">숨은 꿀팁 3가지</h3>
+          </div>
+          <div class="tip-cards">
+            <div class="tip-card">
+              <span class="tip-no">꿀팁 1</span>
+              <p class="tip-name">저화질로 먼저 확인</p>
+              <p class="tip-text">처음부터 고화질로 뽑으면 시간·사용량이 낭비돼요! <strong>저화질로 2~3번 말로 고친 뒤</strong>, 마지막에만 고화질을 요청해요.</p>
+            </div>
+            <div class="tip-card">
+              <span class="tip-no">꿀팁 2</span>
+              <p class="tip-name">말투 한 줄 힌트</p>
+              <p class="tip-text"><strong>“광고 느낌 빼고 친한 언니한테 수다 떨듯”</strong> — 말투 지시 한 줄이 결과를 확 바꿔요.</p>
+            </div>
+            <div class="tip-card">
+              <span class="tip-no">꿀팁 3</span>
+              <p class="tip-name">내 스타일 기억시키기</p>
+              <p class="tip-text">마음에 드는 컷이 나오면 <strong>“방금 폰트·위치·속도 기억해 두고 다음에도 이 톤으로 해 줘!”</strong>라고 반복 학습시켜요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. 준비 · 내 목소리 연결하기 (Fish Audio MCP) ============ -->
+      <section class="sec" aria-labelledby="sec-audio">
+        <div class="sec-head">
+          <span class="sec-kicker">준비 · Fish Audio MCP</span>
+          <h2 class="sec-title" id="sec-audio">내 목소리 연결하기</h2>
+          <p class="sec-lead">‘내 목소리 더빙’을 시키려면 먼저 이 연결부터 해 둬요. Claude 웹/데스크톱에서 주소 한 줄로 연결해요. API 키 없이 OAuth 로그인이면 끝!</p>
+        </div>
+
+        <article class="step-card">
+          <ol class="howto">
+            <li class="howto-item">
+              <span class="howto-no" aria-hidden="true">1</span>
+              <p class="howto-text">Claude <strong>웹/데스크톱</strong>에서 <strong>설정</strong> → <strong>커넥터</strong>(또는 플러그인) → <code class="kbd">커스텀 커넥터 추가</code><span class="howto-note">모바일 앱에는 이 메뉴가 없을 수 있어요</span></p>
+            </li>
+            <li class="howto-item">
+              <span class="howto-no" aria-hidden="true">2</span>
+              <p class="howto-text">이름: <code class="kbd">Fish Audio</code></p>
+            </li>
+            <li class="howto-item">
+              <span class="howto-no" aria-hidden="true">3</span>
+              <p class="howto-text">URL 칸에 아래 주소를 그대로 넣어요</p>
+            </li>
+            <li class="howto-full">
+              <div class="url-card">
+                <p class="url-label">URL 주소 — 이대로 넣으면 돼요</p>
+                <p class="url-value">https://api.fish.audio/mcp</p>
+                <button type="button" class="btn btn--primary url-copy-btn" data-name="Fish Audio MCP 주소"
+                  data-copy="https://api.fish.audio/mcp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                  <span class="copy-label">이 주소 복사하기</span>
+                </button>
+              </div>
+              <div class="warn-box" role="note">
+                <span class="warn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg></span>
+                <div>
+                  <p class="warn-title">흔한 실수! 꼭 확인하세요</p>
+                  <p class="warn-text"><code class="kbd">docs.fish.audio</code>는 설명서 주소라 연결이 안 돼요! 꼭 <strong><code class="kbd">api.fish.audio/mcp</code></strong>로 입력해 주세요.</p>
+                </div>
+              </div>
+            </li>
+            <li class="howto-item">
+              <span class="howto-no" aria-hidden="true">4</span>
+              <p class="howto-text">추가한 뒤 <code class="kbd">연결</code> → Fish Audio 계정으로 로그인(OAuth)·허용<br><strong>(API 키는 필요 없어요 — 공유하지 마세요!)</strong></p>
+            </li>
+            <li class="howto-item">
+              <span class="howto-no" aria-hidden="true">5</span>
+              <p class="howto-text">목소리를 직접 쓰려면 <a class="tlink" href="https://fish.audio" target="_blank" rel="noopener">Fish Audio</a>에서 먼저 <strong>내 보이스 등록</strong>해 두기</p>
+            </li>
+          </ol>
+
+          <div class="warn-box" role="note">
+            <span class="warn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg></span>
+            <div>
+              <p class="warn-title">내 목소리, 쓰기 전에 꼭 확인!</p>
+              <p class="warn-text">Fish Audio에서 새로 만든 보이스나 MCP로 만든 음성은 기본이 <strong>미등록 공개(unlisted)</strong>일 수 있어요 — ID를 아는 사람이면 이용할 수 있으니, <strong>공개 범위</strong>를 꼭 먼저 확인해 주세요!</p>
+            </div>
+          </div>
+
+          <p class="tipbox">
+            <span class="tip-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zM9 20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1z"/></svg> 꿀팁</span>
+            대본에 <code class="kbd">[친한 언니한테 수다 떨듯]</code> 같은 말투 지시를 넣으면 훨씬 자연스럽게 읽어요!
+          </p>
+
+          <p class="reflinks">
+            공식 링크 · <a class="tlink" href="https://fish.audio/plan/" target="_blank" rel="noopener">Fish Audio 요금제</a> · <a class="tlink" href="https://docs.fish.audio/overview/mcp" target="_blank" rel="noopener">Fish Audio MCP 공식 문서</a>
+          </p>
+        </article>
+      </section>
+
+      <!-- ============ 6. 8단계 체크리스트 ============ -->
+      <section class="sec" aria-labelledby="sec-checklist">
+        <div class="sec-head">
+          <span class="sec-kicker">마지막 점검</span>
+          <h2 class="sec-title" id="sec-checklist">실전 순서 8단계 체크리스트</h2>
+          <p class="sec-lead">따라 하면서 하나씩 눌러서 체크해 보세요!</p>
+        </div>
+
+        <ol class="checklist">
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">1</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">잘 나온 영상·레퍼런스 먼저 분석</span>
+                <span class="check-sub">폰트·자막 위치·내용 공식, 사람들이 느끼는 불편함에서 시작하는지까지</span>
+              </span>
+            </button>
+          </li>
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">2</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">내 영상 먼저 학습 → ‘청중 100명’ 평가로 문제점·개선 방법 받기</span>
+                <span class="check-sub">첫 3초 이탈 이유 · 훅 점수(10점) · 반복·불필요한 문장 찾기</span>
+              </span>
+            </button>
+          </li>
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">3</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">대본 순서: 결과 → 고민 → 반전 → 증거(숫자) → 방법 → 댓글 키워드</span>
+                <span class="check-sub">결과를 제일 앞에! 핵심 정보는 최대한 마지막에</span>
+              </span>
+            </button>
+          </li>
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">4</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">첫 화면: 내 얼굴 크게 + 두 줄 타이틀(포인트만 핑크) + 아래 한마디</span>
+                <span class="check-sub">인물이 없는 첫 화면은 사람들이 안 봐요</span>
+              </span>
+            </button>
+          </li>
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">5</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">자막: 긴 문장은 두 화면으로 나누고 이야기로 연결 (Hahmlet Black / Noto Sans KR)</span>
+                <span class="check-sub">타이틀은 Hahmlet Black, 대사 자막은 Noto Sans KR</span>
+              </span>
+            </button>
+          </li>
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">6</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">저화질로 먼저 확인 → 마이크로 말해 수정 → 고화질(1080×1920) 최종 내보내기</span>
+                <span class="check-sub">고화질은 맨 마지막에 한 번만!</span>
+              </span>
+            </button>
+          </li>
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">7</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">원본 색·얼굴 톤 유지, 흔들림 보정, 타인 얼굴 모자이크</span>
+                <span class="check-sub">원본 느낌 그대로가 포인트예요</span>
+              </span>
+            </button>
+          </li>
+          <li class="check-item">
+            <button type="button" class="check-btn" aria-pressed="false">
+              <span class="check-no" aria-hidden="true"><span class="check-num">8</span><svg class="check-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-body">
+                <span class="check-title">현장 소리 살리되 내레이션과 겹치지 않게 + 음악(BGM)·최종 업로드는 인스타에서 직접 마무리!</span>
+                <span class="check-sub">음악 고르기와 업로드는 내 손맛으로!</span>
+              </span>
+            </button>
+          </li>
+        </ol>
+        <p class="check-progress" id="checkProgress" aria-live="polite">8단계 중 0개 완료 · 눌러서 체크해 보세요</p>
+      </section>
+
+      <!-- ============ 7. 마무리 + 하단 연결 버튼 ============ -->
+      <section class="closing" aria-label="마무리 인사와 다음에 볼 것">
+        <p class="closing-text">
+          <span class="closing-hi">막히는 부분 있으면 댓글·DM으로 편하게 알려 주세요!</span>
+          다음에 <strong>무료 특강 · AI 공부방</strong> 열릴 때도<br>
+          먼저 소식 전해 드릴게요💜
+        </p>
+
+        <div class="btn-stack">
+          <a class="btn btn--soft" href="https://jiyoon2750-bot.github.io/yuna-review/bio/" target="_blank" rel="noopener">윤아 소개 · AI 자료 보기</a>
+          <a class="btn btn--primary" href="https://jiyoon2750-bot.github.io/yuna-review/" target="_blank" rel="noopener">강의 후기 보러가기 💌</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-brand">윤아답게 <span class="dot">·</span> AI</p>
+      <a class="foot-link" href="https://www.instagram.com/the.yoonadapge/" target="_blank" rel="noopener">@the.yoonadapge</a>
+      <p class="foot-note">이 가이드는 윤아가 직접 해 본 순서를 정리한 거예요. 요금·무료 조건은 바뀔 수 있으니 결제 전에 꼭 한 번 확인해 주세요!</p>
+    </footer>
+  </div>
+
+  <!-- 복사 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('is-show');
+      }, 1900);
+    }
+
+    /* 클립보드 API가 막힌 환경(file:// · 인앱 브라우저 등)에서도 되게 하는 예전 방식 대체 */
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () {
+          return true;
+        }, function () {
+          return legacyCopy(text);
+        });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    /* 복사 버튼: 프롬프트 카드 3개 + 따라 말하기 4개 + Fish Audio 주소 1개 = 8개 */
+    var copyEls = Array.prototype.slice.call(document.querySelectorAll('[data-copy]'));
+
+    copyEls.forEach(function (el) {
+      var pillLabel = el.querySelector('.prompt-btn-label');
+      var label = pillLabel || el.querySelector('.copy-label');
+      var isPill = !!pillLabel;
+      var idleLabel = label ? label.textContent : '';
+      var resetTimer = null;
+
+      el.addEventListener('click', function () {
+        var text = el.getAttribute('data-copy') || '';
+        copyText(text).then(function (ok) {
+          if (ok) {
+            showToast('복사됐어요♡');
+            el.classList.add('is-copied');
+            if (label) label.textContent = isPill ? '복사됨' : '복사됐어요!';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              el.classList.remove('is-copied');
+              if (label) label.textContent = idleLabel;
+            }, 1600);
+          } else {
+            showToast('복사가 안 됐어요. 길게 눌러 복사해 주세요');
+          }
+        });
+      });
+    });
+
+    /* 8단계 체크리스트 (페이지 안에서만 토글 · 저장/전송 없음) */
+    var checks = Array.prototype.slice.call(document.querySelectorAll('.check-btn'));
+    var progress = document.getElementById('checkProgress');
+
+    function updateProgress() {
+      if (!progress) return;
+      var done = checks.filter(function (c) {
+        return c.getAttribute('aria-pressed') === 'true';
+      }).length;
+      if (done === 0) {
+        progress.textContent = '8단계 중 0개 완료 · 눌러서 체크해 보세요';
+      } else if (done === checks.length) {
+        progress.textContent = '8단계 모두 완료! 수고했어요 ♡';
+      } else {
+        progress.textContent = '8단계 중 ' + done + '개 완료';
+      }
+    }
+
+    checks.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+        updateProgress();
+      });
+    });
+    updateProgress();
+  })();
+  </script>
+</body>
+</html>
